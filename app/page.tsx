@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
   const stats = getDashboardStats();
-  const allEntries = searchEntries({ pageSize: 24, includeUnpublished: true }).items;
+  const allEntries = searchEntries({ pageSize: 24, includeUnpublished: false }).items;
   const preferredOrder = [
     'ACL-LEX-000001',
     'ACL-LEX-000002',
