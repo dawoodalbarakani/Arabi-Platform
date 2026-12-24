@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { canReadUnpublishedEntries, getSessionUser } from '@/lib/auth/security';
 import {
   buildBulkJsonString,
   filterExportEntries,
@@ -13,10 +14,11 @@ import {
 
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
+  const canReadPrivate = canReadUnpublishedEntries(getSessionUser(req));
   const id = sp.get('id');
   if (id) {
     const entry = getEntryDetail(id);
-    if (!entry) {
+    if (!entry || (entry.editorialStatus !== 'published' && !canReadPrivate)) {
       return NextResponse.json({ error: 'Entry not found' }, { status: 404 });
     }
     const payload = toAclEntryJsonV1(entry);
@@ -30,14 +32,14 @@ export async function GET(req: NextRequest) {
 
   const q = sp.get('q') ?? undefined;
   const certainty = sp.get('certainty') ?? 'all';
-  const includeUnpublished = sp.get('includeUnpublished') !== '0';
+  const includeUnpublished = canReadPrivate && sp.get('includeUnpublished') === '1';
   const rawMode = sp.get('mode') ?? 'full_acl';
   const mode: JsonStructureMode =
     rawMode === 'compact' || rawMode === 'ndjson' ? rawMode : 'full_acl';
   const pretty = sp.get('pretty') !== '0';
   const includeRelations = sp.get('includeRelations') === '1';
 
-  const all = searchEntries({ pageSize: 100, includeUnpublished: true });
+  const all = searchEntries({ pageSize: 100, includeUnpublished });
   const filtered = filterExportEntries(all.items, {
     query: q,
     certainty,
@@ -51,7 +53,14 @@ export async function GET(req: NextRequest) {
           .map((s) => getEntryDetail(s.id))
           .filter((d): d is NonNullable<typeof d> => d !== null);
 
-  const relations = includeRelations ? listAllRelations() : undefined;
+  const includedIds = new Set(filtered.map((entry) => entry.publicId));
+  const relations = includeRelations
+    ? listAllRelations().filter(
+        (relation) =>
+          includedIds.has(relation.sourcePublicId ?? '') &&
+          includedIds.has(relation.targetPublicId ?? '')
+      )
+    : undefined;
 
   const jsonBody = buildBulkJsonString({
     details,
