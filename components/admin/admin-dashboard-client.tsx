@@ -158,7 +158,7 @@ function AdminDashboardInner() {
     queryFn: async () =>
       (
         await apiFetch(
-          `/api/v1/entries?pageSize=100${statusFilter !== 'all' && statusFilter !== 'review_queue' ? `&status=${statusFilter}` : ''}`
+          `/api/v1/entries?pageSize=100&includeUnpublished=true${statusFilter !== 'all' && statusFilter !== 'review_queue' ? `&status=${statusFilter}` : ''}`
         )
       ).json(),
   });
