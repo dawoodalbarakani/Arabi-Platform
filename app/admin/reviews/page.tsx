@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Filter, MessageSquare, Scale, ShieldCheck } from 'lucide-react';
 import { AuthGate } from '@/components/admin/auth-gate';
+import { cookies } from 'next/headers';
+import { hasPermission } from '@/lib/acl/constants';
+import { getSessionUserFromToken } from '@/lib/auth/security';
 import { Button } from '@/components/ui/button';
 import { getAllReviewThreads, REVIEW_FIELD_LABELS, REVIEW_STATUS_LABELS } from '@/lib/acl/peer-review';
 import { cn } from '@/lib/utils';
@@ -11,8 +14,18 @@ export const metadata: Metadata = {
   description: 'إدارة مواضيع تدقيق ومراجعة الأقران وتتبع التعديلات والتحكيم المعجمي المستقل.',
 };
 
-export default function AdminReviewsPage() {
-  const threads = getAllReviewThreads();
+export default async function AdminReviewsPage() {
+  const cookieStore = await cookies();
+  const user = getSessionUserFromToken(cookieStore.get('acl_session')?.value);
+  const allThreads = user ? getAllReviewThreads() : [];
+  const canReviewAll = user ? hasPermission(user.role, 'entries:review') : false;
+  const threads = canReviewAll
+    ? allThreads
+    : allThreads.filter(
+        (thread) =>
+          thread.authorEmail === user?.email ||
+          thread.comments.some((comment) => comment.authorEmail === user?.email)
+      );
   const openCount = threads.filter((t) => t.status === 'open').length;
   const approvedCount = threads.filter((t) => t.status === 'approved').length;
 
