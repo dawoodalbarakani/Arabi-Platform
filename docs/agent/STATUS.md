@@ -3,9 +3,11 @@
 ## Project
 Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
-## Active branches
-- Security hardening: `fix/security-public-data-boundaries` (PR #1 remains open).
-- Workspace refactor: `refactor/pnpm-workspace-monorepo` (PR #2).
+## Repository state
+- The pnpm workspace monorepo migration is merged into `main`.
+- Security hardening is merged into `main`.
+- PR #1 and PR #2 are both closed and merged; there are no open pull requests at the time of this update.
+- Current `main` commit: `3515da519f3dfe6c26584a46fbb9ad37c9ab685b`.
 
 ## Completed
 - Moved the Next.js application into `apps/web` while retaining root database files, migrations, ACL schemas, documentation, and design-system assets.
@@ -14,16 +16,20 @@ Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 - Repaired missing semantic-drift UI and added a conservative catalog-backed derivation adapter. The adapter deliberately does not fabricate morphological forms or assign unsupported patterns.
 - Added unit tests for the derivation adapter and corrected active-node synchronization when navigating between root families.
 - Enforced frozen lockfile installation in CI and Docker dependency stages.
+- Added the existing TypeScript test suites to CI using the pinned `tsx` runner.
 
 ## CI verification
-GitHub Actions run #10 on commit `8c988aef40478a6915423efca53d9435fd5b8adf` completed successfully. The web job passed frozen dependency installation, lint, typecheck, Next.js production build, and Docker image build. The lockfile job also completed successfully.
+- GitHub Actions run [#51684552335](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51684552335) completed successfully on the merged security and monorepo changes.
+- The run passed dependency installation, lint, typecheck, TypeScript tests, Next.js build, and Docker image build.
+- Docker container startup, live SQLite volume persistence, and production deployment have not yet been verified.
 
 ## Remaining
-- Add and run the existing Node tests with a TS-aware runner; verify the test inventory and scripts first.
-- Verify Docker container startup and SQLite volume persistence using a disposable test volume, without touching tracked or production data.
+- Build and run Docker with a disposable named volume; verify startup and persistence across container recreation.
+- Exercise relative and absolute `ACL_SQLITE_PATH` using disposable test databases only.
 - Verify Vercel Root Directory `apps/web` and output file tracing in the actual deployment project.
-- Verify absolute and relative `ACL_SQLITE_PATH` behavior.
 - Confirm PostgreSQL migration and production connection configuration.
+- Review Docker Compose production secrets and health/readiness behavior; never ship default credentials.
+- Expand regression coverage for security boundaries and SQLite path handling without changing public ACL/API contracts.
 - Extract stable contracts and Arabic normalization only after tests establish boundaries.
-- Keep `bun.lock` until pnpm usage is verified in the deployment workflow.
-- Do not merge or deploy without explicit approval.
+- Keep `bun.lock` until pnpm usage is verified in all intended workflows.
+- Do not deploy or modify production data without explicit approval.
