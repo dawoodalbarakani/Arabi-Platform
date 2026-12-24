@@ -18,7 +18,7 @@ It is structured as a modular full-stack digital lexicographic platform separati
 
 | Layer | Implementation | Notes |
 |---|---|---|
-| Frontend | Next.js 15 App Router, React 19, TypeScript, Tailwind CSS v4 | Arabic RTL primary (`dir="rtl"`), English LTR toggle, Light/Dark themes |
+| Frontend | Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4 | Arabic RTL primary (`dir="rtl"`), English LTR toggle, Light/Dark themes |
 | UI Component System | **shadcn/ui** (Radix UI primitives + CVA + Tailwind) | Exclusive UI library |
 | Client State & Tables | TanStack Query, TanStack Table, React Hook Form, Zod | Zero hardcoded mock arrays in UI |
 | Backend API | Next.js Route Handlers (`/api/v1/*`) | Strict domain/service/repository separation; API contracts match FastAPI/OpenAPI v1 design |
@@ -35,10 +35,10 @@ It is structured as a modular full-stack digital lexicographic platform separati
 
 ## 4. Module Boundaries
 
-- `lib/arabic/` — Deterministic Arabic text processing, 3-layer normalization, root formatting, highlighting
-- `lib/acl/` — Domain types, Zod validators, ACL JSON Schema validator (Ajv), export/import mappers
-- `lib/db/` — Database adapter interface, SQLite implementation (`node:sqlite` + FTS5), schema migration runner, idempotent seed data (clearly labeled as demonstration data)
-- `lib/auth/` — Password hashing (`crypto.scrypt`), HMAC-signed session tokens, RBAC permission matrix, first-run admin claim bootstrap
-- `lib/services/` — Lexicon service, search service, editorial workflow engine (enforcing independent approval & published-entry sense invariant), audit & revision service
-- `lib/i18n/` — Bilingual Arabic (primary RTL) and English (LTR) dictionaries
-- `components/ui/` — Exclusive shadcn/ui component primitives
+- `apps/web/lib/arabic/` — Deterministic Arabic text processing, 3-layer normalization, root formatting, highlighting
+- `apps/web/lib/acl/` — Domain types, Zod validators, ACL JSON Schema validator (Ajv), export/import mappers
+- `apps/web/lib/db/` — Database adapter interface, SQLite implementation (`node:sqlite` + FTS5), schema migration runner, idempotent seed data (clearly labeled as demonstration data)
+- `apps/web/lib/auth/` — Password hashing (`crypto.scrypt`), HMAC-signed session tokens, RBAC permission matrix, first-run admin claim bootstrap
+- `apps/web/lib/services/` — Lexicon service, search service, editorial workflow engine (enforcing independent approval & published-entry sense invariant), audit & revision service
+- `apps/web/lib/i18n/` — Bilingual Arabic (primary RTL) and English (LTR) dictionaries
+- `apps/web/components/ui/` — Exclusive shadcn/ui component primitives

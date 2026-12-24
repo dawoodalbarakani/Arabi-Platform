@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { validateAclEntryJson } from './schema-validator';
+import { getWorkspaceRoot } from '@/lib/paths';
 
 test('upstream ACL example files pass JSON Schema validation', () => {
   const sample = {
@@ -65,7 +66,7 @@ test('upstream ACL example files pass JSON Schema validation', () => {
 
   const res = validateAclEntryJson(sample);
   assert.equal(res.valid, true, JSON.stringify(res.errors));
-  assert.ok(fs.existsSync(path.resolve(process.cwd(), 'schemas/acl-entry.schema.json')));
+  assert.ok(fs.existsSync(path.resolve(getWorkspaceRoot(), 'schemas/acl-entry.schema.json')));
 });
 
 test('invalid ACL entry JSON fails schema validation', () => {

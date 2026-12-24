@@ -3,14 +3,16 @@ import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { seedDatabaseIfEmpty } from './seed';
 import { ensureAndSeedArabicRoots } from './seed-roots';
+import { getWorkspaceRoot } from '@/lib/paths';
 
 let dbInstance: DatabaseSync | null = null;
 
 function resolveSqlitePath(): string {
   const configured = process.env.ACL_SQLITE_PATH;
+  const workspaceRoot = getWorkspaceRoot();
   const target = configured
-    ? path.resolve(process.cwd(), configured)
-    : path.resolve(process.cwd(), 'data', 'acl.sqlite');
+    ? path.resolve(workspaceRoot, configured)
+    : path.resolve(workspaceRoot, 'data', 'acl.sqlite');
   fs.mkdirSync(path.dirname(target), { recursive: true });
   return target;
 }
@@ -25,7 +27,7 @@ export function getDb(): DatabaseSync {
   db.exec('PRAGMA busy_timeout = 5000;');
 
   const migrationPath = path.resolve(
-    process.cwd(),
+    getWorkspaceRoot(),
     'database',
     'migrations',
     '001_sqlite_schema.sql'

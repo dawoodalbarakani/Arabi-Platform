@@ -1,16 +1,14 @@
 # Handoff
 
-Resume from branch `fix/security-public-data-boundaries`; do not restart the work or modify `main`.
+Continue from `refactor/pnpm-workspace-monorepo`, based on the still-open security PR branch.
 
-The latest increment hardens publication boundaries, review authorization, initial administrator setup, and login/TTS rate limiting. Read `docs/agent/STATUS.md` and `docs/agent/NEXT.md` first.
+Read `docs/agent/STATUS.md`, `docs/agent/NEXT.md`, and `docs/architecture/monorepo.md`.
 
-Before further edits:
-- Obtain a real project checkout or execution workspace.
-- Read `AGENTS.md` and the installed Next.js agent guidance under `node_modules/next/dist/docs/`.
-- Inspect the full branch diff and run lint, typecheck, focused tests, and build.
-- Prioritize regression tests and any issues found by those checks.
-- Preserve the Arabic lexicographic schema, 11-state workflow, independent approval rule, and existing shadcn/Tailwind design system.
-- Use UI UX Pro Max for the queued responsive RTL/LTR audit.
-- Do not delete database files, rewrite history, merge, or deploy without explicit approval.
+The Next.js app lives in `apps/web`; database files, migrations, schemas, docs, and design-system assets remain at the repository root. Existing SQLite and WAL/SHM artifacts were not moved or deleted.
 
-No tests or builds have been claimed as passing in the GitHub-only execution environment.
+Before merging:
+- Install with Node 22 and pnpm 10.6.5.
+- Generate and commit `pnpm-lock.yaml`.
+- Run lint, typecheck, tests, production build, and Docker build.
+- Verify Next.js tracing and Vercel Root Directory behavior.
+- Do not merge or deploy without explicit approval.

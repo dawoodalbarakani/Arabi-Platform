@@ -44,15 +44,14 @@ export function MorphologicalFamilyTree({
   const [viewMode, setViewMode] = useState<'tree' | 'grid'>(initialViewMode);
   const [selectedCategory, setSelectedCategory] = useState<DerivationTierCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeNode, setActiveNode] = useState<DerivationNode | null>(() => {
-    const data = buildMorphologicalTree(rootText, catalogEntries);
-    const firstLinked = data.tiers.flatMap((t) => t.nodes).find((n) => n.hasCatalogEntry);
-    return firstLinked || data.tiers[0]?.nodes[0] || null;
-  });
+  const [activeNode, setActiveNode] = useState<DerivationNode | null>(null);
 
   const treeData: MorphologicalTreeData = useMemo(() => {
     return buildMorphologicalTree(rootText, catalogEntries);
   }, [rootText, catalogEntries]);
+
+  const nodes = useMemo(() => treeData.tiers.flatMap((tier) => tier.nodes), [treeData]);
+  const selectedNode = nodes.find((node) => node.id === activeNode?.id) ?? nodes[0] ?? null;
 
   // Filtered nodes for grid view
   const filteredTiers = useMemo(() => {
@@ -251,7 +250,7 @@ export function MorphologicalFamilyTree({
                   {/* Leaf Nodes Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
                     {tier.nodes.map((node) => {
-                      const isSelected = activeNode?.id === node.id;
+                      const isSelected = selectedNode?.id === node.id;
                       return (
                         <button
                           key={node.id}
@@ -298,24 +297,24 @@ export function MorphologicalFamilyTree({
                   <Compass className="h-3.5 w-3.5 text-bronze" />
                   <span>{isAr ? 'فاحص المشتق المعجمي' : 'Derivative Inspector'}</span>
                 </div>
-                {activeNode?.hasCatalogEntry && (
+                {selectedNode?.hasCatalogEntry && (
                   <span className="font-mono text-[10px] text-primary font-semibold px-2 py-0.5 rounded border border-primary/30 bg-primary/10">
                     {isAr ? 'موثق بالمعجم' : 'In ACL Catalog'}
                   </span>
                 )}
               </div>
 
-              {activeNode ? (
+              {selectedNode ? (
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <span className="font-mono text-xs text-bronze">
-                      {activeNode.formRoman || activeNode.patternFormula}
+                      {selectedNode.formRoman || selectedNode.patternFormula}
                     </span>
                     <h3 className="font-arabic-display text-3xl font-bold text-foreground">
-                      {activeNode.lemmaVocalized}
+                      {selectedNode.lemmaVocalized}
                     </h3>
                     <p className="font-mono text-xs text-muted-foreground">
-                      {activeNode.patternFormula} · {isAr ? activeNode.patternNameAr : activeNode.patternNameEn}
+                      {selectedNode.patternFormula} · {isAr ? selectedNode.patternNameAr : selectedNode.patternNameEn}
                     </p>
                   </div>
 
@@ -324,22 +323,22 @@ export function MorphologicalFamilyTree({
                       {isAr ? 'الدلالة المعجمية والصرفية:' : 'Lexical & Semantic Value:'}
                     </span>
                     <p className="text-muted-foreground leading-relaxed">
-                      {isAr ? activeNode.glossAr : activeNode.glossEn}
+                      {isAr ? selectedNode.glossAr : selectedNode.glossEn}
                     </p>
                   </div>
 
                   <div className="space-y-1 text-xs">
                     <span className="text-muted-foreground">{isAr ? 'الموقع الوظيفي:' : 'Syntactic Function:'}</span>
-                    <p className="font-medium text-foreground">{activeNode.syntacticRole}</p>
+                    <p className="font-medium text-foreground">{selectedNode.syntacticRole}</p>
                   </div>
 
-                  {activeNode.examples.length > 0 && (
+                  {selectedNode.examples.length > 0 && (
                     <div className="space-y-1.5 pt-2 border-t border-border/60">
                       <span className="font-mono text-[11px] text-muted-foreground">
                         {isAr ? 'سياقات وشواهد من التراث اللغوي:' : 'Classical & Attested Contexts:'}
                       </span>
                       <ul className="space-y-1.5">
-                        {activeNode.examples.map((ex, i) => (
+                        {selectedNode.examples.map((ex, i) => (
                           <li
                             key={i}
                             className="font-arabic-display text-sm text-foreground/90 bg-muted/30 p-2 rounded border border-border/40"
@@ -351,9 +350,9 @@ export function MorphologicalFamilyTree({
                     </div>
                   )}
 
-                  {activeNode.hasCatalogEntry && activeNode.catalogPublicId ? (
+                  {selectedNode.hasCatalogEntry && selectedNode.catalogPublicId ? (
                     <Button asChild className="w-full h-10 gap-2 text-xs font-semibold">
-                      <Link href={`/entry/${encodeURIComponent(activeNode.catalogPublicId)}`}>
+                      <Link href={`/entry/${encodeURIComponent(selectedNode.catalogPublicId)}`}>
                         <BookOpen className="h-4 w-4" />
                         <span>{isAr ? 'فتح المدخل المفصل بالمعجم' : 'Open Full Catalog Entry'}</span>
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -361,7 +360,7 @@ export function MorphologicalFamilyTree({
                     </Button>
                   ) : (
                     <Button asChild variant="outline" className="w-full h-10 gap-2 text-xs">
-                      <Link href={`/search?q=${encodeURIComponent(activeNode.lemmaUnvocalized)}`}>
+                      <Link href={`/search?q=${encodeURIComponent(selectedNode.lemmaUnvocalized)}`}>
                         <Search className="h-3.5 w-3.5" />
                         <span>{isAr ? 'البحث عن شواهد هذا اللفظ' : 'Search Concordance Citations'}</span>
                       </Link>

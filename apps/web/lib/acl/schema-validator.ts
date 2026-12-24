@@ -3,13 +3,14 @@ import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020';
 import addFormats from 'ajv-formats';
 import type { ValidateFunction } from 'ajv';
+import { getWorkspaceRoot } from '@/lib/paths';
 
 let cachedValidator: ValidateFunction | null = null;
 let cachedSchema: Record<string, unknown> | null = null;
 
 export function getAclJsonSchema(): Record<string, unknown> {
   if (cachedSchema) return cachedSchema;
-  const schemaPath = path.resolve(process.cwd(), 'schemas', 'acl-entry.schema.json');
+  const schemaPath = path.resolve(getWorkspaceRoot(), 'schemas', 'acl-entry.schema.json');
   const raw = fs.readFileSync(schemaPath, 'utf-8');
   cachedSchema = JSON.parse(raw) as Record<string, unknown>;
   return cachedSchema;

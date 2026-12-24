@@ -8,11 +8,11 @@ services:
     environment:
       - NODE_ENV=production
       - ACL_DB_DRIVER=sqlite
-      - ACL_SQLITE_PATH=/app/data/acl.sqlite
+      - ACL_SQLITE_PATH=/workspace/data/acl.sqlite
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - ACL_ADMIN_PASSCODE=${ACL_ADMIN_PASSCODE:-}
     volumes:
-      - acl_data:/app/data
+      - acl_data:/workspace/data
     restart: unless-stopped
 
   postgres:

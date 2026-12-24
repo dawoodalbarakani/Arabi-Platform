@@ -1,24 +1,23 @@
 # Next Tasks
 
-## P0 — Verify security changes
-1. Run the project under the documented Node/Next versions and read the installed Next.js agent guidance.
-2. Add regression tests for published-only access, editor/reviewer role boundaries, concurrent first-admin setup, and login/TTS throttling.
-3. Verify admin dashboard still loads unpublished entries for authorized editors and that public pages do not serialize private entry/review data.
-4. Add cleanup/retention for expired `acl_rate_limit` rows and validate proxy IP-header trust in the deployment topology.
+## P0 — Runtime and regression verification
+1. Keep the existing TypeScript test suite wired into CI using the pinned `tsx` runner.
+2. Expand coverage for security boundaries and SQLite path handling without changing public ACL/API contracts.
+3. Build and run Docker with a disposable named volume; verify startup and persistence across container recreation.
+4. Exercise relative and absolute `ACL_SQLITE_PATH` using disposable test databases only.
 
-## P1 — Data and export correctness
-1. Implement paginated JSON/CSV exports without the current 100-entry ceiling.
-2. Filter related records and aggregates consistently to published entries in all public views.
-3. Review all API routes and server components for direct calls to `searchEntries`, `getEntryDetail`, or editorial stores.
+## P1 — Deployment and database
+1. Test Vercel with Root Directory `apps/web` and verify tracing of root-owned schemas/migrations.
+2. Confirm PostgreSQL migration and production connection configuration.
+3. Review Docker Compose production secrets and health/readiness behavior; never ship default credentials.
 
-## P1 — UI UX Pro Max
-1. Audit the public lexicon and editorial workbench at 320–375, 390–430, 768, and desktop widths.
-2. Define semantic design tokens using the existing Tailwind/shadcn system.
-3. Verify Arabic RTL, English LTR, mixed-direction identifiers, keyboard navigation, focus, contrast, and reduced motion.
-4. Improve empty/loading/error/success states without changing ACL workflow semantics.
+## P1 — Domain package extraction
+1. Inventory imports for `lib/arabic`, `lib/acl`, `lib/services`, `lib/db`, and `lib/auth`.
+2. Extract framework-independent ACL contracts to `packages/contracts`.
+3. Extract Arabic normalization only after unit tests establish current behavior.
+4. Keep database and auth adapters app-owned until a second consumer exists.
 
-## P2 — Production architecture
-1. Reconcile the documented PostgreSQL production path with the actual database adapter and Docker configuration.
-2. Establish reproducible install/build commands using the repository's selected lockfile.
-3. Add CI for lint, typecheck, tests, and build.
-4. Review tracked database/WAL files and Git history; do not delete or rewrite them without explicit approval.
+## P2 — Cleanup
+1. Remove legacy Bun lockfile only after pnpm is verified in all intended workflows.
+2. Remove obsolete lint config after confirming the active flat config.
+3. Add package-level tests and CI coverage thresholds.
