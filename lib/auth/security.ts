@@ -80,9 +80,11 @@ export function getSessionCookieOptions(
 }
 
 export function getSessionUser(req: NextRequest): SessionUser | null {
-  const token = extractBearerToken(req);
-  if (!token) return null;
+  return getSessionUserFromToken(extractBearerToken(req));
+}
 
+export function getSessionUserFromToken(token: string | null | undefined): SessionUser | null {
+  if (!token) return null;
   const db = getDb();
   const row = db
     .prepare(
