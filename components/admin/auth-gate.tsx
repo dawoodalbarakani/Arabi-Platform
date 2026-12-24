@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Lock, ShieldCheck } from 'lucide-react';
 import { toast } from 'sonner';
 import { useApp } from '@/components/providers/app-providers';
@@ -12,6 +13,7 @@ import type { SessionUser } from '@/lib/acl/types';
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const { user, authLoading, setSession, locale } = useApp();
+  const router = useRouter();
   const [needsSetup, setNeedsSetup] = useState<boolean | null>(null);
   const [email, setEmail] = useState('');
   const [displayName, setDisplayName] = useState('');
@@ -64,6 +66,7 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
         return;
       }
       setSession(data.user, data.token ?? null);
+      router.refresh();
       toast.success(
         needsSetup
           ? locale === 'ar'
