@@ -129,6 +129,80 @@ export function getDashboardStats(): DashboardStats {
   };
 }
 
+export function getPublicDashboardStats(): DashboardStats {
+  const db = getDb();
+  const count = (sql: string) => (db.prepare(sql).get() as { c: number }).c;
+
+  const publishedEntries = count(
+    "SELECT COUNT(*) as c FROM lexical_entry WHERE editorial_status = 'published'"
+  );
+  const totalSenses = count(
+    `SELECT COUNT(*) as c FROM sense s
+     JOIN lexical_entry e ON e.id = s.entry_id
+     WHERE e.editorial_status = 'published'`
+  );
+  const totalSources = count(
+    `SELECT COUNT(DISTINCT es.source_id) as c FROM entry_source es
+     JOIN lexical_entry e ON e.id = es.entry_id
+     WHERE e.editorial_status = 'published'`
+  );
+  const totalAttestations = count(
+    `SELECT COUNT(DISTINCT a.id) as c FROM attestation a
+     JOIN attestation_sense ats ON ats.attestation_id = a.id
+     JOIN sense s ON s.id = ats.sense_id
+     JOIN lexical_entry e ON e.id = s.entry_id
+     WHERE e.editorial_status = 'published'`
+  );
+  const totalRoots = count(
+    `SELECT COUNT(DISTINCT er.root_id) as c FROM entry_root er
+     JOIN lexical_entry e ON e.id = er.entry_id
+     WHERE e.editorial_status = 'published'`
+  );
+  const totalForms = count(
+    `SELECT COUNT(*) as c FROM lexical_form f
+     JOIN lexical_entry e ON e.id = f.entry_id
+     WHERE e.editorial_status = 'published'`
+  );
+  const totalRelations = count(
+    `SELECT COUNT(*) as c FROM lexical_relation r
+     JOIN lexical_entry source_entry ON source_entry.id = COALESCE(
+       r.source_entry_id,
+       (SELECT entry_id FROM sense WHERE id = r.source_sense_id)
+     )
+     JOIN lexical_entry target_entry ON target_entry.id = COALESCE(
+       r.target_entry_id,
+       (SELECT entry_id FROM sense WHERE id = r.target_sense_id)
+     )
+     WHERE source_entry.editorial_status = 'published'
+       AND target_entry.editorial_status = 'published'`
+  );
+  const certaintyBreakdown = toPlainRows<{ certainty: string; count: number }>(
+    db.prepare(
+      `SELECT h.certainty_code as certainty, COUNT(*) as count
+       FROM etymology_hypothesis h
+       JOIN lexical_entry e ON e.id = h.entry_id
+       WHERE e.editorial_status = 'published' AND h.is_preferred = 1
+       GROUP BY h.certainty_code ORDER BY h.certainty_code ASC`
+    ).all()
+  );
+
+  return {
+    totalEntries: publishedEntries,
+    publishedEntries,
+    draftEntries: 0,
+    awaitingReview: 0,
+    totalSenses,
+    totalSources,
+    totalAttestations,
+    totalRoots,
+    totalForms,
+    totalRelations,
+    recentEvents: [],
+    statusBreakdown: [{ status: 'published', count: publishedEntries }],
+    certaintyBreakdown,
+  };
+}
+
 export function listRecentEvents(limit = 30): EditorialEventDTO[] {
   const db = getDb();
   const rows = db
