@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { searchEntries } from '@/lib/services/lexicon-service';
+import { canReadUnpublishedEntries, getSessionUser } from '@/lib/auth/security';
 
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
@@ -11,6 +12,10 @@ export async function GET(req: NextRequest) {
     | 'root'
     | 'definition'
     | 'fuzzy';
+
+  const user = getSessionUser(req);
+  const includeUnpublished =
+    canReadUnpublishedEntries(user) && sp.get('includeUnpublished') === 'true';
 
   const result = searchEntries({
     q,
@@ -24,7 +29,7 @@ export async function GET(req: NextRequest) {
     root: sp.get('root') ?? undefined,
     letter: sp.get('letter') ?? undefined,
     certainty: sp.get('certainty') ?? undefined,
-    includeUnpublished: sp.get('publishedOnly') !== 'true',
+    includeUnpublished,
     page: Number(sp.get('page') ?? 1) || 1,
     pageSize: Number(sp.get('pageSize') ?? 24) || 24,
   });
