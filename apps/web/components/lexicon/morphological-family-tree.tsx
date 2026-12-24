@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -50,12 +50,8 @@ export function MorphologicalFamilyTree({
     return buildMorphologicalTree(rootText, catalogEntries);
   }, [rootText, catalogEntries]);
 
-  useEffect(() => {
-    setActiveNode((current) => {
-      const nodes = treeData.tiers.flatMap((tier) => tier.nodes);
-      return nodes.find((node) => node.id === current?.id) ?? nodes[0] ?? null;
-    });
-  }, [treeData]);
+  const nodes = useMemo(() => treeData.tiers.flatMap((tier) => tier.nodes), [treeData]);
+  const selectedNode = nodes.find((node) => node.id === activeNode?.id) ?? nodes[0] ?? null;
 
   // Filtered nodes for grid view
   const filteredTiers = useMemo(() => {
@@ -301,18 +297,18 @@ export function MorphologicalFamilyTree({
                   <Compass className="h-3.5 w-3.5 text-bronze" />
                   <span>{isAr ? 'فاحص المشتق المعجمي' : 'Derivative Inspector'}</span>
                 </div>
-                {activeNode?.hasCatalogEntry && (
+                {selectedNode?.hasCatalogEntry && (
                   <span className="font-mono text-[10px] text-primary font-semibold px-2 py-0.5 rounded border border-primary/30 bg-primary/10">
                     {isAr ? 'موثق بالمعجم' : 'In ACL Catalog'}
                   </span>
                 )}
               </div>
 
-              {activeNode ? (
+              {selectedNode ? (
                 <div className="space-y-4">
                   <div className="space-y-1">
                     <span className="font-mono text-xs text-bronze">
-                      {activeNode.formRoman || activeNode.patternFormula}
+                      {selectedNode.formRoman || activeNode.patternFormula}
                     </span>
                     <h3 className="font-arabic-display text-3xl font-bold text-foreground">
                       {activeNode.lemmaVocalized}
