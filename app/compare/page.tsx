@@ -24,18 +24,18 @@ export default async function ComparePage({
   const entries: EntryDetailDTO[] = [];
   for (const id of uniqueIds) {
     const found = getEntryDetail(id);
-    if (found) entries.push(found);
+    if (found?.editorialStatus === 'published') entries.push(found);
   }
 
   // Fallback if requested IDs didn't exist
   if (entries.length === 0) {
     for (const id of DEFAULT_COMPARE_IDS) {
       const found = getEntryDetail(id);
-      if (found) entries.push(found);
+      if (found?.editorialStatus === 'published') entries.push(found);
     }
   }
 
-  const catalog = searchEntries({ pageSize: 20, includeUnpublished: true }).items.map(
+  const catalog = searchEntries({ pageSize: 20, includeUnpublished: false }).items.map(
     (item) => ({
       publicId: item.publicId,
       lemmaText: item.lemmaText,
