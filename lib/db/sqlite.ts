@@ -47,6 +47,17 @@ export function getDb(): DatabaseSync {
       ON user_saved_entries (user_id, saved_at DESC);
   `);
 
+  // Persistent, process-independent rate-limit counters for sensitive endpoints.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS acl_rate_limit (
+      key_hash TEXT PRIMARY KEY,
+      window_started_at INTEGER NOT NULL,
+      attempts INTEGER NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_acl_rate_limit_window
+      ON acl_rate_limit (window_started_at);
+  `);
+
   dbInstance = db;
   seedDatabaseIfEmpty(db);
   ensureAndSeedArabicRoots(db);
