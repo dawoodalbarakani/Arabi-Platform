@@ -18,7 +18,7 @@ export default async function RootDetailPage({
   const { root } = await params;
   const decoded = decodeURIComponent(root);
   const norm = normalizeArabicRoot(decoded);
-  const result = searchEntries({ root: norm.display, pageSize: 100 });
+  const result = searchEntries({ root: norm.display, pageSize: 100, includeUnpublished: false });
   const meta = getRootMeta(norm.compact);
 
   const rootDisplay = meta?.rootText ?? norm.display;
