@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -44,15 +44,18 @@ export function MorphologicalFamilyTree({
   const [viewMode, setViewMode] = useState<'tree' | 'grid'>(initialViewMode);
   const [selectedCategory, setSelectedCategory] = useState<DerivationTierCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeNode, setActiveNode] = useState<DerivationNode | null>(() => {
-    const data = buildMorphologicalTree(rootText, catalogEntries);
-    const firstLinked = data.tiers.flatMap((t) => t.nodes).find((n) => n.hasCatalogEntry);
-    return firstLinked || data.tiers[0]?.nodes[0] || null;
-  });
+  const [activeNode, setActiveNode] = useState<DerivationNode | null>(null);
 
   const treeData: MorphologicalTreeData = useMemo(() => {
     return buildMorphologicalTree(rootText, catalogEntries);
   }, [rootText, catalogEntries]);
+
+  useEffect(() => {
+    setActiveNode((current) => {
+      const nodes = treeData.tiers.flatMap((tier) => tier.nodes);
+      return nodes.find((node) => node.id === current?.id) ?? nodes[0] ?? null;
+    });
+  }, [treeData]);
 
   // Filtered nodes for grid view
   const filteredTiers = useMemo(() => {
