@@ -72,6 +72,12 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'add_comment') {
+      if (
+        !hasPermission(sessionUser.role, 'entries:write') &&
+        !hasPermission(sessionUser.role, 'entries:review')
+      ) {
+        return NextResponse.json({ error: 'لا تملك صلاحية المشاركة في المراجعة.' }, { status: 403 });
+      }
       const comment = addReviewComment(body.threadId, {
         authorEmail: sessionUser.email,
         authorName: sessionUser.displayName,
