@@ -3,30 +3,25 @@
 ## Project
 Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
-## Active branch
-`fix/security-public-data-boundaries`
-
-Base: `main` at `0dd05c15106ace1c8d01a9713a55c18a449a2ba1`.
+## Active branches
+- Security hardening: `fix/security-public-data-boundaries` (PR #1 remains open).
+- Workspace refactor: `refactor/pnpm-workspace-monorepo`.
 
 ## Completed in this iteration
-- Public search, entry collection, suggestions, exports, homepage, comparison, root, entry-detail, and research views now default to published entries only.
-- Public homepage/API metrics now aggregate only published entries and related published senses, sources, attestations, roots, forms, and relations; editorial event history and draft/review counts are withheld.
-- Unpublished entry reads and bulk exports require an authenticated editorial role with write/review/approval/arbitration permissions.
-- Review API access is authenticated and role-scoped; non-reviewers can see only threads in which they participate, and only reviewers can issue decisions.
-- Admin entry and review server components check the session before serializing private editorial data.
-- First-admin setup now uses a SQLite `BEGIN IMMEDIATE` transaction to serialize concurrent claims.
-- Added persistent SQLite rate-limit counters for login attempts and neural pronunciation generation.
-- Admin dashboard explicitly requests unpublished entries, relying on server-side authorization.
-- Admin entry/review server pages validate the session cookie before returning private editorial data.
+- Moved the Next.js app, components, hooks, domain/service code, public assets, app types, and app configuration into `apps/web`.
+- Added pnpm workspace orchestration and shared TypeScript configuration.
+- Kept database migrations, SQLite database/WAL/SHM files, JSON schemas, docs, and design-system assets at the repository root.
+- Added root scripts, Docker workspace support, CI workflow, and monorepo documentation.
+- Stabilized SQLite and JSON Schema path resolution against the workspace root.
+- Preserved the previous security hardening changes by branching from its open PR head.
 
-## Verification evidence
-- GitHub branch comparison against `main` confirms the changes are isolated on the feature branch.
-- Changed files were re-read from the feature branch after writes.
-- Automated tests, TypeScript, ESLint, and production build were **not run**: this session has GitHub repository access but no checked-out project workspace or shell execution.
-- The repository's `AGENTS.md` requires reading the installed Next.js agent docs before code changes; those `node_modules` docs are not available through the GitHub-only workspace.
+## Verification
+- GitHub tree inspection confirms the move was applied as one tree operation and root data/database/schema paths remain.
+- No local checkout or package installation was available; lint, typecheck, tests, Docker build, and Next.js production build have not been run.
+- A pnpm lockfile is not yet committed. Run `pnpm install`, commit `pnpm-lock.yaml`, then use frozen installs.
 
-## Known limitations
-- The export endpoints still cap retrieval at the service's 100-item page size; full pagination is a separate task.
-- SQLite-backed rate limits require all app instances to share the same persistent SQLite database; they are not a substitute for a distributed limiter in a multi-instance deployment.
-- Tracked SQLite/WAL artifacts have not been deleted or rewritten.
-- No UI layout was changed in this security increment; the UI UX Pro Max pass remains queued for the editorial and public lexicon journeys.
+## Remaining
+- Validate the workspace with Node 22 and pnpm 10.6.5.
+- Review Vercel Root Directory and tracing behavior with a deployment preview.
+- Extract stable ACL contracts and Arabic normalization into separate packages only after dependency analysis and tests.
+- Remove legacy `bun.lock` only after pnpm installs are reproducible.
