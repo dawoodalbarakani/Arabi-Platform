@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { requireAuth } from '@/lib/auth/security';
+import { canReadUnpublishedEntries, getSessionUser, requireAuth } from '@/lib/auth/security';
 import { createEntry, searchEntries } from '@/lib/services/lexicon-service';
 
 const UpsertSchema = z.object({
@@ -114,6 +114,9 @@ const UpsertSchema = z.object({
 
 export async function GET(req: NextRequest) {
   const sp = req.nextUrl.searchParams;
+  const includeUnpublished =
+    canReadUnpublishedEntries(getSessionUser(req)) &&
+    sp.get('includeUnpublished') === 'true';
   const result = searchEntries({
     q: sp.get('q') ?? undefined,
     status: sp.get('status') ?? undefined,
@@ -123,6 +126,7 @@ export async function GET(req: NextRequest) {
     root: sp.get('root') ?? undefined,
     page: Number(sp.get('page') ?? 1) || 1,
     pageSize: Number(sp.get('pageSize') ?? 50) || 50,
+    includeUnpublished,
   });
   return NextResponse.json(result);
 }
