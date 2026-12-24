@@ -12,7 +12,7 @@ export default async function EntryPage({
 }) {
   const { id } = await params;
   const entry = getEntryDetail(decodeURIComponent(id));
-  if (!entry) {
+  if (!entry || entry.editorialStatus !== 'published') {
     notFound();
   }
   return <EntryDetailClient entry={entry} />;
