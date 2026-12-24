@@ -117,6 +117,17 @@ export function getSessionUser(req: NextRequest): SessionUser | null {
   };
 }
 
+export function canReadUnpublishedEntries(user: SessionUser | null): boolean {
+  if (!user) return false;
+  return (
+    hasPermission(user.role, 'entries:write') ||
+    hasPermission(user.role, 'entries:review') ||
+    hasPermission(user.role, 'entries:approve') ||
+    hasPermission(user.role, 'entries:publish') ||
+    hasPermission(user.role, 'entries:arbitrate')
+  );
+}
+
 export function requireAuth(
   req: NextRequest,
   permission?: string
