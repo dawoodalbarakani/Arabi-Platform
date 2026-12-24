@@ -25,7 +25,7 @@
 
 ```bash
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -37,7 +37,7 @@ pnpm typecheck
 pnpm build
 ```
 
-أنشئ `pnpm-lock.yaml` عبر `pnpm install` ثم أضفه إلى Git قبل تفعيل `--frozen-lockfile` في CI والإنتاج. ملف `bun.lock` محفوظ مؤقتاً ولا يستخدمه pnpm.
+ملف `pnpm-lock.yaml` مُدار ومُلتزم به في المستودع؛ استخدم `--frozen-lockfile` لضمان تثبيت قابل لإعادة الإنتاج. ملف `bun.lock` محفوظ مؤقتاً للتوافق التاريخي ولا يستخدمه pnpm.
 
 ## قاعدة البيانات
 
@@ -47,8 +47,8 @@ pnpm build
 
 ## النشر
 
-- Vercel: اضبط Root Directory على `apps/web`، وتحقق من تتبع ملفات `schemas` و`database`، واستخدم قاعدة بيانات دائمة مناسبة للإنتاج.
-- Docker: ابنِ من جذر المستودع باستخدام `docker compose up --build`؛ يحفظ volume البيانات في `/workspace/data`.
+- Vercel: اضبط Root Directory على `apps/web`، وتحقق من تتبع ملفات `schemas` و`database`، واستخدم قاعدة بيانات دائمة مناسبة للإنتاج. لم يُتحقق بعد من إعداد مشروع Vercel الفعلي.
+- Docker: ابنِ من جذر المستودع باستخدام `docker compose up --build`؛ يحفظ volume البيانات في `/workspace/data`. نجح بناء الصورة في CI، لكن اختبار تشغيل الحاوية واستمرارية volume ما زال مطلوباً.
 
 ## مبادئ العمل
 
