@@ -7,6 +7,8 @@ import {
   getSessionCookieOptions,
   hashPassword,
   verifyPassword,
+  consumeRateLimit,
+  getClientAddress,
 } from '@/lib/auth/security';
 import type { UserRole } from '@/lib/acl/types';
 
@@ -28,8 +30,18 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'يرجى إدخال البريد الإلكتروني وكلمة المرور.' }, { status: 400 });
   }
 
-  const db = getDb();
   const email = parsed.data.email.toLowerCase().trim();
+  const clientAddress = getClientAddress(req);
+  const allowedByAddress = consumeRateLimit('login-ip', clientAddress, 30, 15 * 60 * 1000);
+  const allowedByEmail = consumeRateLimit('login-email', email, 8, 15 * 60 * 1000);
+  if (!allowedByAddress || !allowedByEmail) {
+    return NextResponse.json(
+      { error: 'تم تجاوز عدد محاولات تسجيل الدخول. يرجى المحاولة لاحقاً.' },
+      { status: 429, headers: { 'Retry-After': '900' } }
+    );
+  }
+
+  const db = getDb();
   const envPasscode = process.env.ACL_ADMIN_PASSCODE?.trim();
 
   // Optional env-level passcode override for super_admin access
