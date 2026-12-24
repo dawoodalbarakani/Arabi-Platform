@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
+import { consumeRateLimit, getClientAddress } from '@/lib/auth/security';
 import {
   generateArabicPronunciationSpeech,
   isGeminiTtsConfigured,
@@ -31,6 +32,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       { error: 'يرجى إدخال لفظ عربي صالح لتوليد النطق.' },
       { status: 400 }
+    );
+  }
+
+  if (!consumeRateLimit('pronunciation-tts', getClientAddress(req), 20, 5 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: 'تم تجاوز حد طلبات النطق مؤقتاً. يرجى المحاولة بعد قليل.' },
+      { status: 429, headers: { 'Retry-After': '300' } }
     );
   }
 
