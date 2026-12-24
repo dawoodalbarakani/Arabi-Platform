@@ -8,10 +8,11 @@ import {
   type ReviewStatus,
   type ReviewTargetField,
 } from '@/lib/acl/peer-review';
+import { hasPermission } from '@/lib/acl/constants';
 import { requireAuth } from '@/lib/auth/security';
 
 export async function GET(req: NextRequest) {
-  const auth = requireAuth(req, 'entries:review');
+  const auth = requireAuth(req);
   if ('errorStatus' in auth) {
     return NextResponse.json({ error: auth.errorMessage }, { status: auth.errorStatus });
   }
@@ -19,18 +20,25 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const entryPublicId = searchParams.get('entryId');
   const status = (searchParams.get('status') as ReviewStatus | 'all') || 'all';
+  const canReviewAll = hasPermission(auth.user.role, 'entries:review');
+  const isParticipant = (thread: { authorEmail: string; comments: Array<{ authorEmail: string }> }) =>
+    thread.authorEmail === auth.user.email ||
+    thread.comments.some((comment) => comment.authorEmail === auth.user.email);
+  const filterThreads = <T extends { authorEmail: string; comments: Array<{ authorEmail: string }> }>(
+    threads: T[]
+  ) => (canReviewAll ? threads : threads.filter(isParticipant));
 
   if (entryPublicId) {
     const threads = getEntryReviewThreads(entryPublicId);
-    return NextResponse.json({ threads });
+    return NextResponse.json({ threads: filterThreads(threads) });
   }
 
   const threads = getAllReviewThreads(status);
-  return NextResponse.json({ threads });
+  return NextResponse.json({ threads: filterThreads(threads) });
 }
 
 export async function POST(req: NextRequest) {
-  const auth = requireAuth(req, 'entries:review');
+  const auth = requireAuth(req);
   if ('errorStatus' in auth) {
     return NextResponse.json({ error: auth.errorMessage }, { status: auth.errorStatus });
   }
@@ -41,6 +49,12 @@ export async function POST(req: NextRequest) {
     const action = body.action || 'create_thread';
 
     if (action === 'create_thread') {
+      if (
+        !hasPermission(sessionUser.role, 'entries:write') &&
+        !hasPermission(sessionUser.role, 'entries:review')
+      ) {
+        return NextResponse.json({ error: 'لا تملك صلاحية إنشاء طلب مراجعة.' }, { status: 403 });
+      }
       const thread = createReviewThread({
         entryPublicId: body.entryPublicId,
         entryLemma: body.entryLemma,
@@ -68,6 +82,9 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'submit_decision') {
+      if (!hasPermission(sessionUser.role, 'entries:review')) {
+        return NextResponse.json({ error: 'لا تملك صلاحية إصدار قرار تحكيم أو مراجعة.' }, { status: 403 });
+      }
       const thread = submitReviewDecision(body.threadId, {
         decision: body.decision,
         decidedByEmail: sessionUser.email,
