@@ -10,12 +10,14 @@ Base: `main` at `0dd05c15106ace1c8d01a9713a55c18a449a2ba1`.
 
 ## Completed in this iteration
 - Public search, entry collection, suggestions, exports, homepage, comparison, root, entry-detail, and research views now default to published entries only.
+- Public homepage/API metrics now aggregate only published entries and related published senses, sources, attestations, roots, forms, and relations; editorial event history and draft/review counts are withheld.
 - Unpublished entry reads and bulk exports require an authenticated editorial role with write/review/approval/arbitration permissions.
 - Review API access is authenticated and role-scoped; non-reviewers can see only threads in which they participate, and only reviewers can issue decisions.
 - Admin entry and review server components check the session before serializing private editorial data.
 - First-admin setup now uses a SQLite `BEGIN IMMEDIATE` transaction to serialize concurrent claims.
 - Added persistent SQLite rate-limit counters for login attempts and neural pronunciation generation.
 - Admin dashboard explicitly requests unpublished entries, relying on server-side authorization.
+- Admin entry/review server pages validate the session cookie before returning private editorial data.
 
 ## Verification evidence
 - GitHub branch comparison against `main` confirms the changes are isolated on the feature branch.
