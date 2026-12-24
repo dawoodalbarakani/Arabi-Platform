@@ -1,8 +1,8 @@
 # Next Tasks
 
 ## P0 — Runtime and regression verification
-1. Inventory the existing Node test files and add a TS-aware test runner only if the current setup does not support them.
-2. Run the complete existing test suite and fix regressions without changing public ACL/API contracts.
+1. Keep the existing TypeScript test suite wired into CI using the pinned `tsx` runner.
+2. Expand coverage for security boundaries and SQLite path handling without changing public ACL/API contracts.
 3. Build and run Docker with a disposable named volume; verify startup and persistence across container recreation.
 4. Exercise relative and absolute `ACL_SQLITE_PATH` using disposable test databases only.
 
