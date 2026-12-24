@@ -354,7 +354,7 @@ export function MorphologicalFamilyTree({
                     </div>
                   )}
 
-                  {activeNode.hasCatalogEntry && activeNode.catalogPublicId ? (
+                  {selectedNode.hasCatalogEntry && activeNode.catalogPublicId ? (
                     <Button asChild className="w-full h-10 gap-2 text-xs font-semibold">
                       <Link href={`/entry/${encodeURIComponent(activeNode.catalogPublicId)}`}>
                         <BookOpen className="h-4 w-4" />
