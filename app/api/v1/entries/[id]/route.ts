@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { requireAuth } from '@/lib/auth/security';
+import { canReadUnpublishedEntries, getSessionUser, requireAuth } from '@/lib/auth/security';
 import {
   getEntryDetail,
   transitionEntryWorkflow,
@@ -120,7 +120,7 @@ export async function GET(
 ) {
   const { id } = await context.params;
   const entry = getEntryDetail(decodeURIComponent(id));
-  if (!entry) {
+  if (!entry || (entry.editorialStatus !== 'published' && !canReadUnpublishedEntries(getSessionUser(_req)))) {
     return NextResponse.json({ error: 'المدخل غير موجود.' }, { status: 404 });
   }
   return NextResponse.json({ entry });
