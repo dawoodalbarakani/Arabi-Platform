@@ -8,9 +8,14 @@ import {
   type ReviewStatus,
   type ReviewTargetField,
 } from '@/lib/acl/peer-review';
-import { getSessionUser } from '@/lib/auth/security';
+import { requireAuth } from '@/lib/auth/security';
 
 export async function GET(req: NextRequest) {
+  const auth = requireAuth(req, 'entries:review');
+  if ('errorStatus' in auth) {
+    return NextResponse.json({ error: auth.errorMessage }, { status: auth.errorStatus });
+  }
+
   const { searchParams } = new URL(req.url);
   const entryPublicId = searchParams.get('entryId');
   const status = (searchParams.get('status') as ReviewStatus | 'all') || 'all';
@@ -25,13 +30,11 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const sessionUser = await getSessionUser(req);
-  if (!sessionUser) {
-    return NextResponse.json(
-      { error: 'جلسة العمل منتهية أو غير مصرح بها. يرجى تسجيل الدخول أولاً.' },
-      { status: 401 }
-    );
+  const auth = requireAuth(req, 'entries:review');
+  if ('errorStatus' in auth) {
+    return NextResponse.json({ error: auth.errorMessage }, { status: auth.errorStatus });
   }
+  const sessionUser = auth.user;
 
   try {
     const body = await req.json();
