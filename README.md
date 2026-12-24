@@ -1,32 +1,58 @@
 # المعجم العربي الشامل (ACL) — Arabic Comprehensive Lexicon
 
-A full-stack digital Arabic lexicographic knowledge management platform faithful to [`dawoodalbarakani/arabic-comprehensive-lexicon`](https://github.com/dawoodalbarakani/arabic-comprehensive-lexicon) (`ACL-FOUNDATION-001`, `ACL-EDITORIAL-001`, `ACL-ENTRY-001 v1.0`, `ACL-DATA-001 v1.0`).
+منصة معجمية عربية رقمية لإدارة المداخل والشواهد والعلاقات اللغوية وسير التحرير والتحكيم العلمي.
 
-## Quick Start
+## بنية المستودع
+
+يستخدم المستودع **pnpm workspaces**:
+
+- `apps/web`: تطبيق Next.js، واجهات RTL/LTR، Route Handlers، ومكونات الويب.
+- `packages/typescript-config`: إعدادات TypeScript المشتركة.
+- `database`: مخططات SQL وترحيلات SQLite وPostgreSQL.
+- `data`: ملفات SQLite الحالية وملفات WAL/SHM المرتبطة بها. لا تحذفها يدوياً.
+- `schemas`: مخططات JSON الخاصة بعقود ACL.
+- `docs`: التوثيق المعماري والتشغيلي وسجلات الوكيل.
+- `design-system`: رموز التصميم ومراجع النظام البصري.
+
+تُفصل حزم المجال تدريجياً بعد تحديد حدود الاعتماديات واختبارها؛ لا تُنقل طبقة قاعدة البيانات أو المصادقة إلى حزم مشتركة قبل هذه المراجعة.
+
+## المتطلبات والبدء
+
+- Node.js 22 أو أحدث.
+- pnpm 10.6.5 (محدد في حقل `packageManager`).
+
+من جذر المستودع:
 
 ```bash
-npm install
-npm run build
-npm start
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-The platform defaults to **SQLite (`node:sqlite` + FTS5)** persisted to `./data/acl.sqlite` with automatic schema migration and idempotent seed data (including the 4 exact upstream ACL examples plus clearly labeled demonstration entries).
+أوامر التحقق:
 
-For PostgreSQL production deployments, use `database/migrations/001_postgresql_schema.sql` and `docker-compose.yml` (`--profile production`).
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
+```
 
-## Key Features
+ملف `pnpm-lock.yaml` مُدار ومُلتزم به في المستودع؛ استخدم `--frozen-lockfile` لضمان تثبيت قابل لإعادة الإنتاج. ملف `bun.lock` محفوظ مؤقتاً للتوافق التاريخي ولا يستخدمه pnpm.
 
-- **Public Lexicon**: `/`, `/search`, `/entry/[id]`, `/roots`, `/root/[root]`, `/dialects`, `/domains`, `/sources`, `/about`, `/api-docs`
-- **Research Portal**: `/research` (TanStack Table evidence matrix, semantic relations explorer, UTF-8 CSV & ACL JSON v1.0 export)
-- **Editorial & Governance Console**: `/admin`, `/admin/entries/new`, `/admin/entries/[id]` (first-run admin claim setup, RBAC users, multi-section entry editor, 11-state workflow, independent approval rule, immutable revision snapshots, Ajv JSON Schema validator & importer, optional AI draft assistant)
-- **Three-Tier Arabic Normalization**: Preserves original source text untouched while maintaining conservative and extended search keys.
-- **UI System**: Next.js 15 App Router, React 19, Tailwind CSS v4, shadcn/ui (Radix UI), Lucide icons, Arabic RTL primary + English LTR toggle, Light/Dark themes.
+## قاعدة البيانات
 
-## Architecture Documentation
+تستخدم بيئة التطوير SQLite عبر `node:sqlite` وFTS5. المسار الافتراضي هو `data/acl.sqlite` من جذر المستودع، حتى بعد نقل التطبيق إلى `apps/web`. تبقى ملفات قاعدة البيانات وWAL/SHM في مكانها.
 
-- `docs/architecture/overview.md`
-- `docs/architecture/domain-model.md`
-- `docs/architecture/decisions.md`
-- `schemas/acl-entry.schema.json`
-- `database/migrations/001_sqlite_schema.sql`
-- `database/migrations/001_postgresql_schema.sql`
+لإعداد PostgreSQL راجع `database/migrations/001_postgresql_schema.sql` و`docker-compose.yml`. لا تعتبر SQLite على نظام ملفات مؤقت مناسباً للنشر عديم الحالة.
+
+## النشر
+
+- Vercel: اضبط Root Directory على `apps/web`، وتحقق من تتبع ملفات `schemas` و`database`، واستخدم قاعدة بيانات دائمة مناسبة للإنتاج. لم يُتحقق بعد من إعداد مشروع Vercel الفعلي.
+- Docker: ابنِ من جذر المستودع باستخدام `docker compose up --build`؛ يحفظ volume البيانات في `/workspace/data`. نجح بناء الصورة في CI، لكن اختبار تشغيل الحاوية واستمرارية volume ما زال مطلوباً.
+
+## مبادئ العمل
+
+- لا تغيّر عقود API أو نموذج ACL المعجمي دون قرار معماري واختبارات.
+- لا تحذف قواعد البيانات أو ملفات WAL/SHM ولا تعِد كتابة تاريخ Git.
+- افصل إعادة التنظيم البنيوي عن تغييرات السلوك والميزات.
+- راجع `AGENTS.md` و`docs/agent/STATUS.md` و`docs/agent/NEXT.md` قبل متابعة العمل.

@@ -1,17 +1,25 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Repository Guidance
 
-## This is NOT the Next.js you know
+## Workspace layout
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+- The repository root owns pnpm workspace orchestration, database migrations, persistent data, shared JSON schemas, documentation, and design-system assets.
+- The Next.js application lives in `apps/web`.
+- Shared TypeScript settings live in `packages/typescript-config`.
+- Run workspace commands from the repository root with pnpm.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Next.js agent guidance
 
-<!-- END:nextjs-agent-rules -->
+This project uses a modern Next.js version with breaking changes. Before editing application code, read the installed guide from `apps/web/node_modules/next/dist/docs/` (or the package's resolved location under the pnpm virtual store). Follow current APIs and conventions.
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+## Data safety
 
-## Next.js upgrade reminders
+- Never delete, overwrite, compact, or regenerate tracked SQLite databases or WAL/SHM files without explicit approval.
+- Do not rewrite Git history, merge, or deploy without explicit approval.
+- Treat `database/migrations` as append-only after a migration is applied to a shared environment.
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+## Application boundaries
 
-<!-- END:nextjs-agent-upgrade -->
+- `apps/web/app`: routes, layouts, and API handlers.
+- `apps/web/components`: React UI.
+- `apps/web/lib`: ACL domain logic, services, auth, and persistence adapter.
+- Keep domain extraction incremental and test public contracts before moving modules into shared packages.
