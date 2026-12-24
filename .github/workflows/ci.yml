@@ -38,7 +38,7 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
       - name: Test existing TypeScript suites
-        run: pnpm dlx tsx@4.20.6 --test "apps/web/lib/**/*.test.ts"
+        run: cd apps/web && pnpm dlx tsx@4.20.6 --tsconfig tsconfig.json --test "lib/**/*.test.ts"
       - name: Build
         run: pnpm build
       - name: Validate Docker image build
