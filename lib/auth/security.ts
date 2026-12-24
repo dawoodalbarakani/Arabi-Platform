@@ -117,6 +117,61 @@ export function getSessionUser(req: NextRequest): SessionUser | null {
   };
 }
 
+export function consumeRateLimit(
+  scope: string,
+  identifier: string,
+  maxAttempts: number,
+  windowMs: number
+): boolean {
+  const db = getDb();
+  const keyHash = crypto
+    .createHash('sha256')
+    .update(`${scope}:${identifier}`)
+    .digest('hex');
+  const now = Date.now();
+
+  try {
+    db.exec('BEGIN IMMEDIATE');
+    const existing = db
+      .prepare('SELECT window_started_at, attempts FROM acl_rate_limit WHERE key_hash = ?')
+      .get(keyHash) as { window_started_at: number; attempts: number } | undefined;
+
+    if (!existing) {
+      db.prepare(
+        'INSERT INTO acl_rate_limit(key_hash, window_started_at, attempts) VALUES (?, ?, 1)'
+      ).run(keyHash, now);
+    } else if (now - existing.window_started_at >= windowMs) {
+      db.prepare(
+        'UPDATE acl_rate_limit SET window_started_at = ?, attempts = 1 WHERE key_hash = ?'
+      ).run(now, keyHash);
+    } else if (existing.attempts >= maxAttempts) {
+      db.exec('COMMIT');
+      return false;
+    } else {
+      db.prepare('UPDATE acl_rate_limit SET attempts = attempts + 1 WHERE key_hash = ?').run(keyHash);
+    }
+
+    db.exec('COMMIT');
+    return true;
+  } catch {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // The transaction may already have been rolled back.
+    }
+    // Fail closed when rate-limit state cannot be persisted.
+    return false;
+  }
+}
+
+export function getClientAddress(req: NextRequest): string {
+  return (
+    req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    req.headers.get('x-real-ip')?.trim() ||
+    'unknown'
+  );
+}
+
 export function canReadUnpublishedEntries(user: SessionUser | null): boolean {
   if (!user) return false;
   return (
