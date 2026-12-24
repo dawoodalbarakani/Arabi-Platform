@@ -1,0 +1,23 @@
+/* Arabic Comprehensive Lexicon — Heritage Arabic Design Tokens */
+/* Exclusive typeface: IBM Plex Sans Arabic (300, 400, 500, 600, 700) */
+:root {
+  --color-primary: #16324c;
+  --color-on-primary: #faf6ee;
+  --color-secondary: #eae0ce;
+  --color-on-secondary: #3d332a;
+  --color-accent: #875b21;
+  --color-on-accent: #fdf9f1;
+  --color-background: #f4ede0;
+  --color-foreground: #1c1611;
+  --color-card: #fffdfa;
+  --color-card-foreground: #1c1611;
+  --color-muted: #ece4d5;
+  --color-muted-foreground: #5c5043;
+  --color-border: #d9cbb3;
+  --color-destructive: #8d2c26;
+  --color-on-destructive: #fdf5f4;
+  --color-ring: #16324c;
+  --font-heading: "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Sans Arabic", sans-serif;
+}

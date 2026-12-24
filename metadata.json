@@ -1,0 +1,6 @@
+{
+  "name": "المعجم العربي الشامل (ACL)",
+  "description": "Arabic Comprehensive Lexicon — Digital Arabic lexicographic knowledge management platform faithful to the ACL v1.0 specification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
