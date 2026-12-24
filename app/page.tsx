@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  getDashboardStats,
+  getPublicDashboardStats,
   listRoots,
   listTags,
   searchEntries,
@@ -10,7 +10,7 @@ import { HomeClient } from '@/components/lexicon/home-client';
 export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
-  const stats = getDashboardStats();
+  const stats = getPublicDashboardStats();
   const allEntries = searchEntries({ pageSize: 24, includeUnpublished: false }).items;
   const preferredOrder = [
     'ACL-LEX-000001',
