@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { searchEntries, searchMatchingRoots } from '@/lib/services/lexicon-service';
+import { canReadUnpublishedEntries, getSessionUser } from '@/lib/auth/security';
 
 export async function GET(req: NextRequest) {
   const q = req.nextUrl.searchParams.get('q')?.trim() ?? '';
@@ -10,11 +11,14 @@ export async function GET(req: NextRequest) {
       detectedMorph: null,
     });
   }
+  const includeUnpublished =
+    canReadUnpublishedEntries(getSessionUser(req)) &&
+    req.nextUrl.searchParams.get('includeUnpublished') === 'true';
   const result = searchEntries({
     q,
     mode: 'extended',
     pageSize: 8,
-    includeUnpublished: true,
+    includeUnpublished,
   });
   const rootMatch = searchMatchingRoots(q, 5);
 
