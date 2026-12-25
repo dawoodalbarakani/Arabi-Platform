@@ -5,17 +5,19 @@ Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
 ## Active review branches
 - `chore/ci-and-project-status-cleanup` (PR #3): open; GitHub Actions run #51688540561 passed.
-- `fix/docker-compose-postgres-secrets` (PR #4): open; GitHub Actions run #51689009108 passed.
+- `fix/docker-compose-postgres-secrets` (PR #4): open; latest CI run #51707882301 is validating head `40a0f6ae1220073dbeb08256d20921d4c043be65`.
 
 ## Completed
 - Migrated the Next.js application into `apps/web` and established the pnpm workspace monorepo.
 - Added workspace-aware SQLite/schema path resolution, Docker support, CI, and architecture documentation.
 - Added TypeScript test execution to CI and strict frozen-lockfile validation in PR #3.
 - Hardened the optional PostgreSQL Compose service in PR #4: no insecure default password, loopback-only published port, and a `pg_isready` healthcheck.
+- Aligned PR #4's CI workflow with PR #3: require `pnpm install --frozen-lockfile`; removed generated-lockfile artifact and bot push job.
 
 ## CI verification
 - PR #3 run #51688540561: successful.
-- PR #4 run #51689009108: successful; both `web` and `commit-lockfile` checks completed successfully.
+- PR #4 run #51689009108: successful on the earlier Compose change (included `web` and `commit-lockfile`).
+- PR #4 run #51707882301: in progress on the latest CI workflow commit; must pass before treating the aligned workflow as verified.
 - CI image build success is not evidence of container startup, health, or volume persistence.
 
 ## Remaining / blockers
