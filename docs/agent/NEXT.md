@@ -5,7 +5,7 @@
 2. Run Docker Compose config validation and PostgreSQL profile startup checks with disposable volumes and test-only credentials.
 3. Build/start the web container with a disposable named volume; verify health and SQLite persistence across container recreation.
 4. Test relative and absolute `ACL_SQLITE_PATH` behavior using disposable test databases only.
-5. Review PR #3 and PR #4; do not merge automatically.
+5. Review PR #3 and PR #4; both remain open pending explicit approval.
 
 ## P1 — Deployment and database
 1. Link/discover the intended Vercel project, then verify Root Directory `apps/web` and tracing of root-owned schemas/migrations. Current connected team has no linked projects.
