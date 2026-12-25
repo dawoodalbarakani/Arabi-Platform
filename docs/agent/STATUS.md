@@ -3,27 +3,28 @@
 ## Project
 Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
-## Active branches
-- Security hardening: `fix/security-public-data-boundaries` (PR #1 remains open).
-- Workspace refactor: `refactor/pnpm-workspace-monorepo` (PR #2).
+## Active review branches
+- `chore/ci-and-project-status-cleanup` (PR #3): open; GitHub Actions run #51688540561 passed.
+- `fix/docker-compose-postgres-secrets` (PR #4): open; GitHub Actions run #51689009108 passed.
 
 ## Completed
-- Moved the Next.js application into `apps/web` while retaining root database files, migrations, ACL schemas, documentation, and design-system assets.
-- Added pnpm workspace orchestration, shared TypeScript settings, and committed `pnpm-lock.yaml`.
-- Added workspace-aware SQLite and schema path resolution, Docker support, CI, and architecture docs.
-- Repaired missing semantic-drift UI and added a conservative catalog-backed derivation adapter. The adapter deliberately does not fabricate morphological forms or assign unsupported patterns.
-- Added unit tests for the derivation adapter and corrected active-node synchronization when navigating between root families.
-- Enforced frozen lockfile installation in CI and Docker dependency stages.
+- Migrated the Next.js application into `apps/web` and established the pnpm workspace monorepo.
+- Added workspace-aware SQLite/schema path resolution, Docker support, CI, and architecture documentation.
+- Added TypeScript test execution to CI and strict frozen-lockfile validation in PR #3.
+- Hardened the optional PostgreSQL Compose service in PR #4: no insecure default password, loopback-only published port, and a `pg_isready` healthcheck.
 
 ## CI verification
-GitHub Actions run #10 on commit `8c988aef40478a6915423efca53d9435fd5b8adf` completed successfully. The web job passed frozen dependency installation, lint, typecheck, Next.js production build, and Docker image build. The lockfile job also completed successfully.
+- PR #3 run #51688540561: successful.
+- PR #4 run #51689009108: successful; both `web` and `commit-lockfile` checks completed successfully.
+- CI image build success is not evidence of container startup, health, or volume persistence.
 
-## Remaining
-- Add and run the existing Node tests with a TS-aware runner; verify the test inventory and scripts first.
-- Verify Docker container startup and SQLite volume persistence using a disposable test volume, without touching tracked or production data.
-- Verify Vercel Root Directory `apps/web` and output file tracing in the actual deployment project.
-- Verify absolute and relative `ACL_SQLITE_PATH` behavior.
-- Confirm PostgreSQL migration and production connection configuration.
-- Extract stable contracts and Arabic normalization only after tests establish boundaries.
-- Keep `bun.lock` until pnpm usage is verified in the deployment workflow.
-- Do not merge or deploy without explicit approval.
+## Remaining / blockers
+- Run Docker Compose startup, health, and SQLite persistence tests with disposable volumes/databases only. Not yet run: the authorized Development host was reachable, but no `Arabi-Platform` checkout was found under `/root`; the Production server was not accessed.
+- Verify absolute and relative `ACL_SQLITE_PATH` behavior using disposable databases only.
+- Vercel account lookup returned no Git-linked projects for the connected team, so the actual project Root Directory (`apps/web`) and output tracing remain unverified.
+- Review PostgreSQL migration and production connection configuration without applying migrations to existing data.
+- Continue domain package extraction only after tests establish stable boundaries.
+- Keep `bun.lock` until pnpm usage is verified in all intended workflows.
+
+## Approval boundary
+PRs #3 and #4 remain open. Do not merge, deploy, change branch protections, or touch tracked SQLite/WAL/SHM data without explicit approval.
