@@ -5,7 +5,7 @@ Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
 ## Active review branches
 - `chore/ci-and-project-status-cleanup` (PR #3): open; GitHub Actions run #51688540561 passed.
-- `fix/docker-compose-postgres-secrets` (PR #4): open; latest CI run #51707882301 is validating head `40a0f6ae1220073dbeb08256d20921d4c043be65`.
+- `fix/docker-compose-postgres-secrets` (PR #4): open; latest CI run #51707961024 passed on current head `4026fb1ae55c06d2dc66ed77eda830ac51bca896`.
 
 ## Completed
 - Migrated the Next.js application into `apps/web` and established the pnpm workspace monorepo.
@@ -16,12 +16,13 @@ Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
 ## CI verification
 - PR #3 run #51688540561: successful.
-- PR #4 run #51689009108: successful on the earlier Compose change (included `web` and `commit-lockfile`).
-- PR #4 run #51707882301: in progress on the latest CI workflow commit; must pass before treating the aligned workflow as verified.
+- PR #4 run #51689009108: successful on the earlier Compose change.
+- PR #4 run #51707882301: successful on the CI workflow alignment commit.
+- PR #4 run #51707961024: successful on the current PR head `4026fb1ae55c06d2dc66ed77eda830ac51bca896`.
 - CI image build success is not evidence of container startup, health, or volume persistence.
 
 ## Remaining / blockers
-- Run Docker Compose startup, health, and SQLite persistence tests with disposable volumes/databases only. Not yet run: the authorized Development host was reachable, but no `Arabi-Platform` checkout was found under `/root`; the Production server was not accessed.
+- Run Docker Compose startup, health, and SQLite persistence tests with disposable volumes/databases only. No authorized Development checkout is currently available; Production must not be accessed for these tests.
 - Verify absolute and relative `ACL_SQLITE_PATH` behavior using disposable databases only.
 - Vercel account lookup returned no Git-linked projects for the connected team, so the actual project Root Directory (`apps/web`) and output tracing remain unverified.
 - Review PostgreSQL migration and production connection configuration without applying migrations to existing data.
