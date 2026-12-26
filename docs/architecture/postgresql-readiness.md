@@ -2,7 +2,7 @@
 
 **Status: not production-ready. SQLite is the only supported application database.**
 
-This report is based on a read-only comparison of `database/migrations/001_sqlite_schema.sql`, `database/migrations/001_postgresql_schema.sql`, `apps/web/lib/db/sqlite.ts`, and `apps/web/lib/auth/security.ts`. The tracked SQLite database, WAL, and SHM files were not opened or modified.
+This report is based on a read-only comparison of `database/migrations/001_sqlite_schema.sql`, `database/migrations/001_postgresql_schema.sql`, `apps/web/lib/db/sqlite.ts`, and `apps/web/lib/auth/security.ts`. The tracked SQLite database, WAL, and SHM files were not opened or modified. See the [proposed canonical database contract](database-contract.md) for field mappings, identifier/authentication semantics, search behavior, and acceptance gates.
 
 ## Runtime support
 
@@ -66,8 +66,8 @@ There are also cross-table storage differences that require explicit mapping and
 
 ## Safe implementation sequence
 
-1. Approve a canonical logical data model independent of either SQL dialect.
-2. Define field-level mappings, ID/public-ID generation, nullability, defaults, constraints, and delete semantics.
+1. Review and approve the [canonical database contract](database-contract.md), including the root-source association and ID migration policy.
+2. Define field-level mappings, nullability, defaults, constraints, and delete semantics.
 3. Design auth/session, rate-limit, saved-entry, revision, AI, research, and examples persistence.
 4. Define Arabic normalization and search-key generation once; specify equivalent SQLite FTS5 and PostgreSQL indexes/search behavior.
 5. Introduce a repository contract and preserve the current SQLite implementation as the reference behavior.
