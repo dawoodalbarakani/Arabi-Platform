@@ -1,23 +1,29 @@
 # Next Tasks
 
-## P0 — Runtime verification (blocked on a safe checkout/runtime)
-1. Locate or provision an isolated Development checkout of this repository; do not use the Production server.
-2. Run Docker Compose config validation and PostgreSQL profile startup checks with disposable volumes and test-only credentials.
-3. Build/start the web container with a disposable named volume; verify health and SQLite persistence across container recreation.
-4. Test relative and absolute `ACL_SQLITE_PATH` behavior using disposable test databases only.
-5. Review PR #3 and PR #4; both remain open pending explicit approval.
+## P0 — Runtime verification
+1. Restore stable SSH connectivity to the authorized Development host; never use Production for these tests.
+2. Run PostgreSQL Compose startup using a temporary override that avoids the already-occupied host port 5432; verify the configured healthcheck.
+3. Build/start the web container with a unique disposable named volume; query `/api/v1/health` and verify SQLite persistence across container recreation.
+4. Test relative and absolute `ACL_SQLITE_PATH` behavior with disposable databases only.
+5. Run local lint, typecheck, and the repository's TypeScript test command; record exact results. CI on PR #4 head `140bcb5` already passed independently.
 
-## P1 — Deployment and database
-1. Link/discover the intended Vercel project, then verify Root Directory `apps/web` and tracing of root-owned schemas/migrations. Current connected team has no linked projects.
-2. Review PostgreSQL migration and production connection configuration without running migrations against existing databases.
-3. Verify pnpm is used in all intended workflows before removing the legacy Bun lockfile.
+## P1 — Architecture and database
+1. Review `database/migrations/001_postgresql_schema.sql` and the app's PostgreSQL configuration without applying migrations to any existing database.
+2. Inventory imports and dependency direction for `lib/arabic`, `lib/acl`, `lib/services`, `lib/db`, and `lib/auth`.
+3. Identify stable, framework-independent ACL contracts; extract only after tests establish public behavior. Keep database and auth adapters app-owned until a second consumer exists.
+4. Verify pnpm is used in all intended workflows before removing the legacy Bun lockfile.
 
-## P1 — Domain package extraction
-1. Inventory imports for `lib/arabic`, `lib/acl`, `lib/services`, `lib/db`, and `lib/auth`.
-2. Extract framework-independent ACL contracts to `packages/contracts`.
-3. Extract Arabic normalization only after unit tests establish current behavior.
-4. Keep database and auth adapters app-owned until a second consumer exists.
+## P1 — Deployment
+1. Discover the intended Vercel project and verify Root Directory `apps/web`.
+2. Verify output tracing includes root-owned `schemas` and `database` files.
+3. Do not deploy or change production configuration without explicit approval.
 
-## P2 — Cleanup
-1. Remove obsolete lint config only after confirming the active flat config.
-2. Add package-level tests and CI coverage thresholds.
+## P2 — Quality and cleanup
+1. Review the active ESLint flat config before removing obsolete lint configuration.
+2. Review RTL/LTR behavior, keyboard accessibility, responsive navigation, and loading/empty/error states in the existing UI before proposing visual changes.
+3. Add targeted tests for SQLite path resolution and runtime persistence after inspecting the current test harness.
+4. Consider package-level test coverage thresholds only after measuring the current baseline.
+
+## PR review
+- PR #3 and PR #4 remain open; do not merge without explicit approval.
+- Re-check CI on each new PR head and report the exact commit SHA.
