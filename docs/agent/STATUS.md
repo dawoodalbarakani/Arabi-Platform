@@ -1,15 +1,17 @@
 # Agent Status
 
 ## Repository state
-- Main contains merged PRs #1, #2, #4, #5, #6, #7, #8, and #9.
+- Current workflow branch: `main`.
+- Merged PRs: #1, #2, #4, #5, #6, #7, #8, #9, and #10.
 - PR #3 was closed as superseded by PR #4.
 - PR #4 merged PostgreSQL Compose hardening.
 - PR #5 merged SQLite path tests and Docker runtime/persistence CI.
 - PR #6 merged PostgreSQL readiness documentation and isolated Compose integration test.
 - PR #7 merged the schema drift guard.
 - PRs #8 and #9 finalized project documentation and handoff.
-- PR #5 CI [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487), PR #6 CI [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591), post-PR #6 main CI [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217), PR #7 CI [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781), PR #8 CI [#51897431098](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897431098), and PR #9 CI [#51897922590](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897922590) all passed.
-- Current follow-up branch: `docs/canonical-database-contract`; review and CI are pending.
+- PR #10 merged the proposed canonical cross-database contract and ADR-007.
+- Verified CI: PR #5 [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487), PR #6 [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591), post-PR #6 main [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217), PR #7 [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781), PR #8 [#51897431098](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897431098), PR #9 [#51897922590](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897922590), and PR #10 [#51899080484](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51899080484) all passed.
+- No open PRs were reported after PR #10 merged.
 - All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
 ## Verified implementation
@@ -19,6 +21,7 @@
 - PostgreSQL Compose service has no insecure password fallback, binds only to loopback, and includes a `pg_isready` healthcheck.
 - CI validates isolated PostgreSQL Compose initialization, the draft schema migration record and 22-table inventory, then Docker web runtime and SQLite persistence.
 - `pnpm check:schema-parity` statically validates the 28/22 migration table inventory, known table/column drift, runtime-only SQLite tables, FTS5 declaration, and readiness report.
+- `docs/architecture/database-contract.md` defines the proposed cross-database scalar, identifier, JSON, authentication, editorial, search, and transaction contract.
 
 ## PostgreSQL readiness — blocked
 - SQLite migration contains 28 tables; PostgreSQL draft contains 22.
@@ -28,12 +31,12 @@
 - SQLite also creates runtime-only `user_saved_entries` and `acl_rate_limit`, plus FTS5 virtual table `lexical_fts`.
 - Authentication and rate limiting are SQLite-specific. `getDb()` directly creates `node:sqlite` DatabaseSync; `ACL_DB_DRIVER` and `ACL_DATABASE_URL` are not consumed by application code.
 - PostgreSQL Compose starts a standalone schema service only; it does not connect the web container.
-- The proposed [canonical database contract](../architecture/database-contract.md) now defines scalar, ID, JSON, auth, editorial, search, and transaction semantics for review.
+- The canonical contract is proposed and still requires design review on root-source provenance, existing-ID compatibility, and atomic public-ID allocation.
 - Do not enable PostgreSQL, apply the draft migration to existing data, or describe it as production-ready.
 
 ## Remaining
-- Review and approve the canonical database contract, especially internal-ID compatibility and root-source provenance.
-- Implement missing PostgreSQL persistence only after the contract and test strategy are approved.
+- Review/approve the canonical database contract and resolve its open model decisions.
+- Implement PostgreSQL persistence and repository boundaries only after contract approval and parity tests.
 - Verify Vercel Root Directory `apps/web` and output tracing when the connected project is available.
 - Continue domain-boundary inventory before extracting shared packages.
 
