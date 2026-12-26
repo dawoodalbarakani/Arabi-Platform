@@ -22,10 +22,12 @@ It is structured as a modular full-stack digital lexicographic platform separati
 | UI Component System | **shadcn/ui** (Radix UI primitives + CVA + Tailwind) | Exclusive UI library |
 | Client State & Tables | TanStack Query, TanStack Table, React Hook Form, Zod | Zero hardcoded mock arrays in UI |
 | Backend API | Next.js Route Handlers (`/api/v1/*`) | Strict domain/service/repository separation; API contracts match FastAPI/OpenAPI v1 design |
-| Primary Database | SQLite (`node:sqlite` + FTS5) for local/development | File-backed at `./data/acl.sqlite`, WAL mode, foreign keys enforced |
-| Production Database | PostgreSQL 15+ (`database/migrations/001_postgresql_schema.sql`) | Faithful copy of upstream ACL-DATA v1.0 DDL with deferred publish-sense trigger |
+| Application Database | SQLite (`node:sqlite` + FTS5) | **Only supported runtime adapter**; file-backed, WAL mode, foreign keys enforced |
+| PostgreSQL | Draft schema + isolated Compose service | **Not connected to the web app**; no PostgreSQL repository/driver or production-readiness claim |
 | Schema Validation | Ajv + `ajv-formats` against `schemas/acl-entry.schema.json` | Validates imports/exports against ACL Entry v1.0 JSON Schema |
 | AI Layer | Optional server-side `@google/genai` (`gemini-helium`) | Never required for core platform operation; never fabricates citations |
+
+The PostgreSQL migration is a review-only draft. Its schema, data types, search implementation, and authentication model are not yet at parity with SQLite. See [PostgreSQL readiness](postgresql-readiness.md).
 
 ## 3. Three Core Experiences
 
@@ -37,8 +39,8 @@ It is structured as a modular full-stack digital lexicographic platform separati
 
 - `apps/web/lib/arabic/` — Deterministic Arabic text processing, 3-layer normalization, root formatting, highlighting
 - `apps/web/lib/acl/` — Domain types, Zod validators, ACL JSON Schema validator (Ajv), export/import mappers
-- `apps/web/lib/db/` — Database adapter interface, SQLite implementation (`node:sqlite` + FTS5), schema migration runner, idempotent seed data (clearly labeled as demonstration data)
-- `apps/web/lib/auth/` — Password hashing (`crypto.scrypt`), HMAC-signed session tokens, RBAC permission matrix, first-run admin claim bootstrap
+- `apps/web/lib/db/` — SQLite implementation (`node:sqlite` + FTS5), schema migration runner, idempotent seed data (clearly labeled as demonstration data)
+- `apps/web/lib/auth/` — Password hashing (`crypto.scrypt`), session tokens, RBAC permission matrix, first-run admin claim bootstrap; currently coupled to SQLite persistence
 - `apps/web/lib/services/` — Lexicon service, search service, editorial workflow engine (enforcing independent approval & published-entry sense invariant), audit & revision service
 - `apps/web/lib/i18n/` — Bilingual Arabic (primary RTL) and English (LTR) dictionaries
 - `apps/web/components/ui/` — Exclusive shadcn/ui component primitives
