@@ -4,18 +4,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { seedDatabaseIfEmpty } from './seed';
 import { ensureAndSeedArabicRoots } from './seed-roots';
 import { getWorkspaceRoot } from '@/lib/paths';
+import { resolveSqlitePath } from './sqlite-path';
 
 let dbInstance: DatabaseSync | null = null;
-
-function resolveSqlitePath(): string {
-  const configured = process.env.ACL_SQLITE_PATH;
-  const workspaceRoot = getWorkspaceRoot();
-  const target = configured
-    ? path.resolve(workspaceRoot, configured)
-    : path.resolve(workspaceRoot, 'data', 'acl.sqlite');
-  fs.mkdirSync(path.dirname(target), { recursive: true });
-  return target;
-}
 
 export function getDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
