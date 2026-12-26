@@ -27,7 +27,7 @@ It is structured as a modular full-stack digital lexicographic platform separati
 | Schema Validation | Ajv + `ajv-formats` against `schemas/acl-entry.schema.json` | Validates imports/exports against ACL Entry v1.0 JSON Schema |
 | AI Layer | Optional server-side `@google/genai` (`gemini-helium`) | Never required for core platform operation; never fabricates citations |
 
-The PostgreSQL migration is a review-only draft. Its schema, data types, search implementation, and authentication model are not yet at parity with SQLite. See [PostgreSQL readiness](postgresql-readiness.md).
+The PostgreSQL migration is a review-only draft. Its schema, data types, search implementation, and authentication model are not yet at parity with SQLite. See [PostgreSQL readiness](postgresql-readiness.md) and the [proposed canonical database contract](database-contract.md).
 
 ## 3. Three Core Experiences
 

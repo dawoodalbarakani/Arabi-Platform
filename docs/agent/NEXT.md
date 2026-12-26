@@ -1,14 +1,18 @@
 # Next Tasks
 
+## P0 — Canonical database contract
+1. Review `docs/architecture/database-contract.md` against the current SQLite behavior and ACL v1.0 JSON contract.
+2. Resolve whether `entry_root_source` is a first-class domain relationship or a PostgreSQL-only draft artifact.
+3. Inventory every existing internal ID before choosing UUID conversion or an explicit ID mapping strategy.
+4. Approve atomic public-ID sequence semantics and cross-adapter transaction behavior.
+
 ## P1 — PostgreSQL adapter readiness
-1. Approve a canonical logical data model independent of either SQL dialect.
-2. Reconcile all table and column differences between SQLite and PostgreSQL migrations.
-3. Define stable internal/public identifier generation and compatible type/default/nullability mappings.
-4. Design PostgreSQL equivalents for FTS5, Arabic search-key generation, and indexing.
-5. Reconcile authentication/session, saved-entry, rate-limit, revision, AI, research-collection, and examples persistence.
-6. Add repository/driver interfaces only after both implementations satisfy the same tested contract.
-7. Add disposable PostgreSQL integration tests and SQLite/PostgreSQL behavioral parity tests.
-8. Do not enable a PostgreSQL app driver or apply draft migrations to existing data before all gates pass.
+1. Reconcile all table and column differences between SQLite and PostgreSQL migrations.
+2. Implement missing auth/session, rate-limit, saved-entry, revision, AI, research, sense-example, and ID-sequence persistence only after contract approval.
+3. Define PostgreSQL equivalents for FTS5, Arabic search-key generation, and indexing.
+4. Introduce repository/unit-of-work interfaces only after both implementations can satisfy the same behavioral contract.
+5. Add disposable PostgreSQL integration tests and SQLite/PostgreSQL parity tests for CRUD, permissions, sessions, concurrency, editorial workflow, search, and recovery.
+6. Do not enable a PostgreSQL app driver or apply draft migrations to existing data before all gates pass.
 
 ## P1 — Deployment
 1. Discover the intended Vercel project and verify Root Directory `apps/web`.
