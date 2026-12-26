@@ -41,14 +41,22 @@ pnpm build
 
 ## قاعدة البيانات
 
-تستخدم بيئة التطوير SQLite عبر `node:sqlite` وFTS5. المسار الافتراضي هو `data/acl.sqlite` من جذر المستودع، حتى بعد نقل التطبيق إلى `apps/web`. تبقى ملفات قاعدة البيانات وWAL/SHM في مكانها.
+يستخدم التطبيق حالياً SQLite حصراً عبر `node:sqlite` وFTS5. المسار الافتراضي هو `data/acl.sqlite` من جذر المستودع، حتى بعد نقل التطبيق إلى `apps/web`. تبقى ملفات قاعدة البيانات وWAL/SHM في مكانها، ويحفظ Docker بيانات التطبيق في volume دائم عند `/workspace/data`.
 
-لإعداد PostgreSQL راجع `database/migrations/001_postgresql_schema.sql` و`docker-compose.yml`. لا تعتبر SQLite على نظام ملفات مؤقت مناسباً للنشر عديم الحالة.
+مخطط PostgreSQL في `database/migrations/001_postgresql_schema.sql` مسودة تصميمية فقط، وليس محرك قاعدة بيانات إنتاجياً للتطبيق. لا يوجد حالياً PostgreSQL repository/driver؛ متغيرا `ACL_DB_DRIVER` و`ACL_DATABASE_URL` غير مدعومين. تشغيل خدمة PostgreSQL في Compose لا يربط تطبيق الويب بها.
+
+ملف Compose يوفّر profile باسم `postgresql` لتشغيل خدمة PostgreSQL منفصلة واختبار تهيئة المخطط والجاهزية فقط:
+
+```bash
+POSTGRES_PASSWORD='use-a-local-test-secret' docker compose --profile postgresql up -d postgres
+```
+
+لا تشغّل هذا على قاعدة بيانات إنتاجية، ولا تعتبره دليلاً على توافق التطبيق مع PostgreSQL. راجع [تقرير جاهزية PostgreSQL](docs/architecture/postgresql-readiness.md) قبل أي محاولة ترحيل.
 
 ## النشر
 
 - Vercel: اضبط Root Directory على `apps/web`، وتحقق من تتبع ملفات `schemas` و`database`، واستخدم قاعدة بيانات دائمة مناسبة للإنتاج. لم يُتحقق بعد من إعداد مشروع Vercel الفعلي.
-- Docker: ابنِ من جذر المستودع باستخدام `docker compose up --build`؛ يحفظ volume البيانات في `/workspace/data`. نجح بناء الصورة في CI، لكن اختبار تشغيل الحاوية واستمرارية volume ما زال مطلوباً.
+- Docker: ابنِ من جذر المستودع باستخدام `docker compose up --build`؛ يحفظ volume البيانات في `/workspace/data`. يتحقق CI من بناء الصورة وتشغيل الحاوية وفحص الصحة واستمرارية SQLite بعد إعادة إنشاء الحاوية.
 
 ## مبادئ العمل
 
