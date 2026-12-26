@@ -1,17 +1,16 @@
 # Agent Status
 
 ## Repository state
-- Main HEAD: `c90924150715912ae13f0a75218bd500ee11635f`.
-- Merged PRs: #1, #2, #4, #5, #6, #7, and #8.
+- Current branch: `main`; current HEAD at handoff: `666941ff488fa32e58644f812e5357eb2b90ab0e`.
+- Merged PRs: #1, #2, #4, #5, #6, #7, #8, and #9.
 - PR #3 was closed as superseded by PR #4.
-- PR #4 merged PostgreSQL Compose hardening as `6ef1b91049b184309f931d447a4bb097fd5325ae`.
-- PR #5 merged SQLite path tests and Docker runtime/persistence CI as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
-- PR #6 merged PostgreSQL readiness docs and isolated Compose integration test as `9bcc4fd6cab3107067a0527610d1fef780a84848`.
-- PR #7 merged the schema drift guard as `ee6873538fa2c6ab904983e1d38601b8290afd27`.
-- PR #8 merged the final agent handoff refresh as `c90924150715912ae13f0a75218bd500ee11635f`.
-- Verified CI: PR #5 [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487), PR #6 [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591), post-PR #6 main [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217), PR #7 [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781), and PR #8 [#51897431098](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897431098) all passed.
-- Post-PR #8 main CI run [#51897834380](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897834380) is in progress on the current main HEAD.
-- No open PRs were reported after PR #8 merged. Active work is on `main`.
+- PR #4 merged PostgreSQL Compose hardening.
+- PR #5 merged SQLite path tests and Docker runtime/persistence CI.
+- PR #6 merged PostgreSQL readiness documentation and isolated Compose integration test.
+- PR #7 merged the schema drift guard.
+- PRs #8 and #9 finalized project documentation and handoff.
+- Verified CI: PR #5 [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487), PR #6 [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591), post-PR #6 main [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217), PR #7 [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781), PR #8 [#51897431098](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897431098), and PR #9 [#51897922590](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897922590) all passed.
+- No open PRs were reported after PR #9 merged.
 - All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
 ## Verified implementation
