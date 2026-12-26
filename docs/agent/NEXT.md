@@ -1,14 +1,17 @@
 # Next Tasks
 
-## P0 — Integration and CI
-1. Synchronize `feat/sqlite-path-resolution-tests` with current `main` after PR #4 merged.
-2. Re-run the complete GitHub Actions workflow on the final PR #5 head and inspect every job/step.
-3. Review the final PR diff for unintended changes and merge only after the final CI is green.
+## P0 — Integration
+1. Verify post-merge main CI run #51894928848 on commit `1672e250f638b0392a9107f0a7ef737d865bdec2`.
+2. Review and merge the PostgreSQL Compose readiness/audit PR only after its final CI is green.
 
-## P1 — Database architecture
-1. Reconcile `database/migrations/001_postgresql_schema.sql` with SQLite, including user/session, examples, revision, AI suggestion, research collection, and ID sequence structures.
-2. Verify PostgreSQL constraints, indexes, search strategy, UUID/public-ID mapping, and authentication lifecycle before adding a production driver.
-3. Do not apply the draft PostgreSQL migration to any existing database or enable PostgreSQL in the application before parity tests pass.
+## P1 — PostgreSQL adapter readiness
+1. Reconcile all table and column differences between SQLite and PostgreSQL migrations.
+2. Define a stable identifier strategy (UUID/internal IDs and public IDs) and compatible type mapping.
+3. Design PostgreSQL equivalents for FTS5 search, Arabic search-key generation, and indexing.
+4. Reconcile authentication/session, saved-entry, rate-limit, revision, AI, research-collection, and examples persistence.
+5. Add repository/driver interfaces only after both implementations satisfy the same tested contract.
+6. Add disposable PostgreSQL integration tests and SQLite/PostgreSQL behavioral parity tests.
+7. Do not enable a PostgreSQL app driver or apply draft migrations to existing data before all gates pass.
 
 ## P1 — Deployment
 1. Discover the intended Vercel project and verify Root Directory `apps/web`.
@@ -18,9 +21,9 @@
 ## P2 — Architecture and quality
 1. Inventory imports for `lib/arabic`, `lib/acl`, `lib/services`, `lib/db`, and `lib/auth`.
 2. Extract framework-independent contracts only after public behavior and dependency boundaries are covered by tests.
-3. Review the active ESLint flat config and resolve the non-blocking React Compiler/TanStack Table warning.
+3. Resolve the non-blocking React Compiler/TanStack Table warning.
 4. Verify pnpm use in every intended workflow before removing the legacy Bun lockfile.
-5. Review RTL/LTR behavior, keyboard accessibility, responsive navigation, and loading/empty/error states before proposing UI changes.
+5. Review RTL/LTR behavior, keyboard accessibility, responsive navigation, and loading/empty/error states.
 
 ## Operational constraints
 - GitHub and GitHub Actions only; never use MKTerminal2 or the Development device.
