@@ -6,10 +6,10 @@
 - PR #5 merged as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
 - PR #6 merged as `9bcc4fd6cab3107067a0527610d1fef780a84848`.
 - PR #3 was closed as superseded by PR #4.
-- PR #5 final-head CI run [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487) passed all checks, including Docker runtime and SQLite volume persistence.
-- PR #6 final-head CI run [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591) passed all checks, including isolated PostgreSQL Compose initialization.
-- Post-merge main CI run #51896251217 is in progress on commit `9bcc4fd6cab3107067a0527610d1fef780a84848`.
-- Current follow-up branch: `test/schema-parity-drift-guard`; review and CI are pending.
+- PR #5 final-head CI [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487) passed all checks.
+- PR #6 final-head CI [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591) passed all checks, including isolated PostgreSQL Compose initialization.
+- Post-merge main CI [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217) passed on commit `9bcc4fd6cab3107067a0527610d1fef780a84848`.
+- PR #7 (`test/schema-parity-drift-guard`) CI [#51896580646](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896580646) passed on head `a2249698d5f4bfb9d371da7f3621577831c8d949`; a final status/handoff refresh requires one last CI rerun.
 - All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
 ## Verified implementation
@@ -18,7 +18,7 @@
 - Docker web runtime health checks and SQLite persistence across container recreation using unique disposable resources.
 - PostgreSQL Compose service has no insecure password fallback, binds only to loopback, and includes a `pg_isready` healthcheck.
 - CI validates isolated PostgreSQL Compose initialization, the draft schema migration record and 22-table inventory, then Docker web runtime and SQLite persistence.
-- PR #6 documents PostgreSQL as a standalone schema test service only; SQLite remains the sole application adapter.
+- `pnpm check:schema-parity` statically validates the 28/22 migration table inventory, known table/column drift, runtime-only SQLite tables, FTS5 declaration, and readiness report.
 
 ## PostgreSQL readiness — blocked
 - SQLite migration contains 28 tables; PostgreSQL draft contains 22.
