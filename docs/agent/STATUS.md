@@ -1,15 +1,18 @@
 # Agent Status
 
 ## Repository state
-- Main includes merged PRs #1, #2, #4, #5, and #6.
+- Main includes merged PRs #1, #2, #4, #5, #6, and #7.
 - PR #4 merged as `6ef1b91049b184309f931d447a4bb097fd5325ae`.
 - PR #5 merged as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
 - PR #6 merged as `9bcc4fd6cab3107067a0527610d1fef780a84848`.
+- PR #7 merged as `ee6873538fa2c6ab904983e1d38601b8290afd27`.
 - PR #3 was closed as superseded by PR #4.
 - PR #5 final-head CI [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487) passed all checks.
 - PR #6 final-head CI [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591) passed all checks, including isolated PostgreSQL Compose initialization.
-- Post-merge main CI [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217) passed on commit `9bcc4fd6cab3107067a0527610d1fef780a84848`.
-- PR #7 (`test/schema-parity-drift-guard`) CI [#51896580646](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896580646) passed on head `a2249698d5f4bfb9d371da7f3621577831c8d949`; a final status/handoff refresh requires one last CI rerun.
+- Main CI after PR #6 [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217) passed.
+- PR #7 final-head CI [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781) passed all checks, including the schema drift guard, PostgreSQL Compose, Docker build, and SQLite runtime/persistence.
+- A post-PR #7 main push run has not yet been observed; the merged PR head CI is green.
+- Current follow-up branch: `docs/refresh-postgres-parity-status`; it only refreshes this handoff/status after PR #7.
 - All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
 ## Verified implementation

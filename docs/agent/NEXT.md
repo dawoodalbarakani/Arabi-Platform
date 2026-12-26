@@ -1,8 +1,5 @@
 # Next Tasks
 
-## P0 — Integration
-1. Review and merge the schema-drift guard PR after its final CI is green.
-
 ## P1 — PostgreSQL adapter readiness
 1. Approve a canonical logical data model independent of either SQL dialect.
 2. Reconcile all table and column differences between SQLite and PostgreSQL migrations.
