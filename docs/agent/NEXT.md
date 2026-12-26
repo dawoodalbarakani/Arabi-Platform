@@ -1,17 +1,18 @@
 # Next Tasks
 
 ## P0 — Integration
-1. Verify post-merge main CI run #51894928848 on commit `1672e250f638b0392a9107f0a7ef737d865bdec2`.
-2. Review and merge the PostgreSQL Compose readiness/audit PR only after its final CI is green.
+1. Verify post-merge main CI run #51896251217 on commit `9bcc4fd6cab3107067a0527610d1fef780a84848`.
+2. Merge the schema-drift guard PR only after its final CI is green.
 
 ## P1 — PostgreSQL adapter readiness
-1. Reconcile all table and column differences between SQLite and PostgreSQL migrations.
-2. Define a stable identifier strategy (UUID/internal IDs and public IDs) and compatible type mapping.
-3. Design PostgreSQL equivalents for FTS5 search, Arabic search-key generation, and indexing.
-4. Reconcile authentication/session, saved-entry, rate-limit, revision, AI, research-collection, and examples persistence.
-5. Add repository/driver interfaces only after both implementations satisfy the same tested contract.
-6. Add disposable PostgreSQL integration tests and SQLite/PostgreSQL behavioral parity tests.
-7. Do not enable a PostgreSQL app driver or apply draft migrations to existing data before all gates pass.
+1. Approve a canonical logical data model independent of either SQL dialect.
+2. Reconcile all table and column differences between SQLite and PostgreSQL migrations.
+3. Define stable internal/public identifier generation and compatible type/default/nullability mappings.
+4. Design PostgreSQL equivalents for FTS5, Arabic search-key generation, and indexing.
+5. Reconcile authentication/session, saved-entry, rate-limit, revision, AI, research-collection, and examples persistence.
+6. Add repository/driver interfaces only after both implementations satisfy the same tested contract.
+7. Add disposable PostgreSQL integration tests and SQLite/PostgreSQL behavioral parity tests.
+8. Do not enable a PostgreSQL app driver or apply draft migrations to existing data before all gates pass.
 
 ## P1 — Deployment
 1. Discover the intended Vercel project and verify Root Directory `apps/web`.
