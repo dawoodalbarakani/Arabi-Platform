@@ -1,23 +1,27 @@
 # Next Tasks
 
-## P0 — Runtime and regression verification
-1. Keep the existing TypeScript test suite wired into CI using the pinned `tsx` runner.
-2. Expand coverage for security boundaries and SQLite path handling without changing public ACL/API contracts.
-3. Build and run Docker with a disposable named volume; verify startup and persistence across container recreation.
-4. Exercise relative and absolute `ACL_SQLITE_PATH` using disposable test databases only.
+## P0 — SQLite and container verification
+1. Confirm the new SQLite path resolver tests pass in GitHub Actions on `feat/sqlite-path-resolution-tests`.
+2. Add CI-only Docker runtime coverage using a uniquely named disposable volume: start the web container, wait for `/api/v1/health`, recreate it, and verify the database file persists.
+3. Test relative and absolute `ACL_SQLITE_PATH` values with disposable paths only.
+4. Keep runtime checks isolated from tracked SQLite/WAL/SHM files and production services.
 
-## P1 — Deployment and database
-1. Test Vercel with Root Directory `apps/web` and verify tracing of root-owned schemas/migrations.
-2. Confirm PostgreSQL migration and production connection configuration.
-3. Review Docker Compose production secrets and health/readiness behavior; never ship default credentials.
+## P1 — Database architecture
+1. Reconcile `database/migrations/001_postgresql_schema.sql` with SQLite, including app-owned user/session, examples, revision, AI suggestion, research collection, and ID sequence structures.
+2. Verify PostgreSQL constraints, indexes, search strategy, UUID/public-ID mapping, and authentication lifecycle before adding a production driver.
+3. Do not apply the draft PostgreSQL migration to any existing database.
 
-## P1 — Domain package extraction
+## P1 — Deployment
+1. Discover the intended Vercel project and verify Root Directory `apps/web`.
+2. Verify output tracing includes root-owned `schemas` and `database` files.
+3. Do not deploy or change production configuration without explicit approval.
+
+## P2 — Architecture and quality
 1. Inventory imports for `lib/arabic`, `lib/acl`, `lib/services`, `lib/db`, and `lib/auth`.
-2. Extract framework-independent ACL contracts to `packages/contracts`.
-3. Extract Arabic normalization only after unit tests establish current behavior.
-4. Keep database and auth adapters app-owned until a second consumer exists.
+2. Extract framework-independent contracts only after public behavior and dependency boundaries are covered by tests.
+3. Review the active ESLint flat config and resolve the non-blocking React Compiler/TanStack Table warning.
+4. Verify pnpm use in every intended workflow before removing the legacy Bun lockfile.
 
-## P2 — Cleanup
-1. Remove legacy Bun lockfile only after pnpm is verified in all intended workflows.
-2. Remove obsolete lint config after confirming the active flat config.
-3. Add package-level tests and CI coverage thresholds.
+## PR review
+- PR #3 and PR #4 remain open; do not merge without explicit approval.
+- Re-check CI on every new head and record the exact SHA.
