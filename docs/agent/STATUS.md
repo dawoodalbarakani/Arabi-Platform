@@ -6,8 +6,8 @@
 - PR #5 merged as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
 - PR #3 was closed as superseded by PR #4.
 - PR #5 final-head CI run [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487) passed all checks, including Docker runtime and SQLite volume persistence.
-- Post-merge main CI run #51894928848 is in progress on commit `1672e250f638b0392a9107f0a7ef737d865bdec2`.
-- Current follow-up branch: `feat/postgres-compose-readiness-audit`; review and CI are pending.
+- Post-merge main CI run [#51894928848](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894928848) passed on commit `1672e250f638b0392a9107f0a7ef737d865bdec2`.
+- PR #6 (`feat/postgres-compose-readiness-audit`) CI run [#51895370508](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895370508) passed on head `3be8a39162e52796f14fc9f2f73db4c26a4ca5c2`; a documentation accuracy refresh is being committed and requires a final rerun.
 - All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
 ## Verified implementation
@@ -15,7 +15,7 @@
 - SQLite path resolution and tests for default, relative, absolute, and empty configuration.
 - Docker web runtime health checks and SQLite persistence across container recreation using unique disposable resources.
 - PostgreSQL Compose service has no insecure password fallback, binds only to loopback, and includes a `pg_isready` healthcheck.
-- PR #5 CI passed dependency install, lint, typecheck, TypeScript tests, Next.js build, Docker image build, Docker runtime, and SQLite volume persistence.
+- CI now validates isolated PostgreSQL Compose initialization, the draft schema migration record and 22-table inventory, then the Docker web runtime and SQLite persistence.
 
 ## PostgreSQL readiness — blocked
 - SQLite migration contains 28 tables; PostgreSQL draft contains 22.
@@ -28,7 +28,6 @@
 - Do not enable PostgreSQL, apply the draft migration to existing data, or describe it as production-ready.
 
 ## Remaining
-- Verify post-merge main CI run #51894928848.
 - Complete PostgreSQL schema and authentication parity design before implementing a driver.
 - Verify Vercel Root Directory `apps/web` and output tracing when the connected project is available.
 - Continue domain-boundary inventory before extracting shared packages.
