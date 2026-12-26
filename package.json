@@ -16,6 +16,7 @@
     "start": "npm --workspace=@arabi/web run start",
     "lint": "npm --workspace=@arabi/web run lint",
     "typecheck": "npm --workspace=@arabi/web run typecheck",
+    "check:schema-parity": "node scripts/check-schema-parity.mjs",
     "clean": "npm --workspace=@arabi/web run clean"
   }
 }
