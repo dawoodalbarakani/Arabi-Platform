@@ -76,6 +76,10 @@ There are also cross-table storage differences that require explicit mapping and
 8. Verify migration/backup/restore on synthetic fixtures. Do not migrate the tracked SQLite database or any production data as part of CI.
 9. Enable PostgreSQL only after all parity gates pass and an explicit production migration plan is approved.
 
+## Automated drift guard
+
+Run `pnpm check:schema-parity` to parse both SQL migration files without connecting to either database. It verifies the documented table inventories, the known shared-table column-drift set, the runtime-created SQLite tables, the FTS5 virtual table, and the presence of the corresponding readiness report. CI runs this guard before the application build. When schema parity changes intentionally, update the guard and this report in the same change.
+
 ## CI scope
 
 The Compose CI check starts PostgreSQL with a unique project name, disposable named volume/network, and no published host port. It verifies the healthcheck and the expected draft schema migration record, then removes only that project's resources. It intentionally does **not** test or claim application-level PostgreSQL support.
