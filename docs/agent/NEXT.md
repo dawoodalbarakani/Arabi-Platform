@@ -1,15 +1,14 @@
 # Next Tasks
 
-## P0 — SQLite and container verification
-1. Confirm the new SQLite path resolver tests pass in GitHub Actions on `feat/sqlite-path-resolution-tests`.
-2. Add CI-only Docker runtime coverage using a uniquely named disposable volume: start the web container, wait for `/api/v1/health`, recreate it, and verify the database file persists.
-3. Test relative and absolute `ACL_SQLITE_PATH` values with disposable paths only.
-4. Keep runtime checks isolated from tracked SQLite/WAL/SHM files and production services.
+## P0 — Integration and CI
+1. Synchronize `feat/sqlite-path-resolution-tests` with current `main` after PR #4 merged.
+2. Re-run the complete GitHub Actions workflow on the final PR #5 head and inspect every job/step.
+3. Review the final PR diff for unintended changes and merge only after the final CI is green.
 
 ## P1 — Database architecture
-1. Reconcile `database/migrations/001_postgresql_schema.sql` with SQLite, including app-owned user/session, examples, revision, AI suggestion, research collection, and ID sequence structures.
+1. Reconcile `database/migrations/001_postgresql_schema.sql` with SQLite, including user/session, examples, revision, AI suggestion, research collection, and ID sequence structures.
 2. Verify PostgreSQL constraints, indexes, search strategy, UUID/public-ID mapping, and authentication lifecycle before adding a production driver.
-3. Do not apply the draft PostgreSQL migration to any existing database.
+3. Do not apply the draft PostgreSQL migration to any existing database or enable PostgreSQL in the application before parity tests pass.
 
 ## P1 — Deployment
 1. Discover the intended Vercel project and verify Root Directory `apps/web`.
@@ -21,7 +20,9 @@
 2. Extract framework-independent contracts only after public behavior and dependency boundaries are covered by tests.
 3. Review the active ESLint flat config and resolve the non-blocking React Compiler/TanStack Table warning.
 4. Verify pnpm use in every intended workflow before removing the legacy Bun lockfile.
+5. Review RTL/LTR behavior, keyboard accessibility, responsive navigation, and loading/empty/error states before proposing UI changes.
 
-## PR review
-- PR #3 and PR #4 remain open; do not merge without explicit approval.
-- Re-check CI on every new head and record the exact SHA.
+## Operational constraints
+- GitHub and GitHub Actions only; never use MKTerminal2 or the Development device.
+- Do not modify tracked SQLite/WAL/SHM data, production services, or production databases.
+- No deployment, branch-protection change, or PostgreSQL enablement without explicit approval.
