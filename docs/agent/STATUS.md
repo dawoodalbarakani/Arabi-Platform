@@ -1,40 +1,40 @@
 # Agent Status
 
-## Project
-Arabi Platform — Arabic Comprehensive Lexicon (ACL).
-
 ## Repository state
-- `main` includes security hardening, the pnpm workspace monorepo, and PostgreSQL Compose hardening.
-- PR #4 (`fix/docker-compose-postgres-secrets`) merged as `6ef1b91049b184309f931d447a4bb097fd5325ae`.
-- PR #3 is superseded by PR #4's equivalent CI and more complete documentation changes; it is being closed as redundant.
-- PR #5 (`feat/sqlite-path-resolution-tests`) contains SQLite path unit tests and disposable Docker runtime/persistence CI. Its original head passed CI run #51893580779; branch synchronization and final CI are pending.
-- All project implementation continues through GitHub and GitHub Actions only. Do not use MKTerminal2 or the Development device.
+- Main contains merged PRs #1, #2, #4, and #5.
+- PR #4 merged as `6ef1b91049b184309f931d447a4bb097fd5325ae`.
+- PR #5 merged as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
+- PR #3 was closed as superseded by PR #4.
+- PR #5 final-head CI run [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487) passed all checks, including Docker runtime and SQLite volume persistence.
+- Post-merge main CI run #51894928848 is in progress on commit `1672e250f638b0392a9107f0a7ef737d865bdec2`.
+- Current follow-up branch: `feat/postgres-compose-readiness-audit`; review and CI are pending.
+- All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
-## Completed
-- Migrated the Next.js application into `apps/web` and established pnpm workspace orchestration.
-- Added workspace-aware SQLite/schema path resolution, Docker support, CI, and architecture documentation.
-- Added TypeScript test execution to CI and enforced `pnpm install --frozen-lockfile`.
-- Hardened the optional PostgreSQL Compose service: no insecure password fallback, loopback-only published port, and a `pg_isready` healthcheck.
-- Extracted SQLite path resolution into `apps/web/lib/db/sqlite-path.ts` and added tests for default, relative, absolute, and empty `ACL_SQLITE_PATH` values.
-- Added CI-only Docker runtime coverage using unique disposable container/volume resources. It checks `/api/v1/health`, absolute and relative SQLite paths, and persistence across container recreation.
+## Verified implementation
+- pnpm workspace monorepo and strict frozen-lockfile CI.
+- SQLite path resolution and tests for default, relative, absolute, and empty configuration.
+- Docker web runtime health checks and SQLite persistence across container recreation using unique disposable resources.
+- PostgreSQL Compose service has no insecure password fallback, binds only to loopback, and includes a `pg_isready` healthcheck.
+- PR #5 CI passed dependency install, lint, typecheck, TypeScript tests, Next.js build, Docker image build, Docker runtime, and SQLite volume persistence.
 
-## Verification evidence
-- PR #4 CI run [#51891524101](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51891524101) passed on head `93f4baaeb873f28223a30f91ea782f4eee53aa09`.
-- PR #5 CI run [#51893580779](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51893580779) passed on head `662bb11c021e747b6e8d9c4aff008627c937c482`: frozen install, lint, typecheck, TypeScript tests, Next.js build, Docker image build, and Docker runtime/SQLite persistence.
-- Earlier Development-host checks passed: lint, typecheck, and 51/51 TypeScript tests. One non-blocking React Compiler/TanStack Table warning was reported at `components/research/research-portal-client.tsx:164`.
-- Docker Compose configuration checks passed for default and production profiles.
-- Disposable PostgreSQL checks confirmed empty-password refusal and successful `pg_isready` health.
-- PostgreSQL schema parity remains incomplete: the draft migration has 22 tables versus 28 in SQLite and omits `acl_user`, `acl_session`, `sense_example`, `revision_snapshot`, `ai_suggestion`, `research_collection`, and `id_sequence`. Do not enable the PostgreSQL application driver or apply the draft migration.
-- Vercel Root Directory and output tracing remain unverified because the connected Vercel team previously returned no Git-linked projects.
+## PostgreSQL readiness — blocked
+- SQLite migration contains 28 tables; PostgreSQL draft contains 22.
+- SQLite-only tables: `acl_user`, `acl_session`, `sense_example`, `revision_snapshot`, `ai_suggestion`, `research_collection`, `id_sequence`.
+- PostgreSQL-only table: `entry_root_source`.
+- Shared tables have column and type differences, including UUID vs TEXT identifiers, JSONB vs JSON text, BOOLEAN vs INTEGER, TIMESTAMPTZ/DATE vs TEXT, and NUMERIC vs REAL.
+- SQLite also creates runtime-only `user_saved_entries` and `acl_rate_limit`, plus FTS5 virtual table `lexical_fts`.
+- Authentication and rate limiting are SQLite-specific. `getDb()` directly creates `node:sqlite` DatabaseSync; `ACL_DB_DRIVER` and `ACL_DATABASE_URL` are not consumed by application code.
+- PostgreSQL Compose starts a standalone schema service only; it does not connect the web container.
+- Do not enable PostgreSQL, apply the draft migration to existing data, or describe it as production-ready.
 
 ## Remaining
-- Synchronize PR #5 with the merged `main` state, resolve documentation overlap, and require a fresh green CI run on its final head.
-- Review PostgreSQL/SQLite schema and authentication parity without applying migrations to existing data.
-- Verify the intended Vercel project, Root Directory (`apps/web`), and tracing of root-owned schemas/migrations when the project is available.
-- Inventory domain imports and extract shared contracts only after tests establish stable boundaries.
-- Keep `bun.lock` until pnpm use is verified in every intended workflow.
+- Verify post-merge main CI run #51894928848.
+- Complete PostgreSQL schema and authentication parity design before implementing a driver.
+- Verify Vercel Root Directory `apps/web` and output tracing when the connected project is available.
+- Continue domain-boundary inventory before extracting shared packages.
 
-## Safety and approval boundaries
+## Safety
 - Never modify tracked SQLite/WAL/SHM data or production databases.
 - Never stop or modify unrelated containers or services.
-- Do not deploy, change branch protections, or enable PostgreSQL without explicit approval.
+- No deployment, branch-protection changes, or production database migration.
+- Wondel skill tools are not exposed in this session; the available agentic engineering workflow skill was used instead. No Wondel calls are claimed.
