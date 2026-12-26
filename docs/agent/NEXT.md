@@ -1,8 +1,7 @@
 # Next Tasks
 
 ## P0 — Integration
-1. Verify post-merge main CI run #51896251217 on commit `9bcc4fd6cab3107067a0527610d1fef780a84848`.
-2. Merge the schema-drift guard PR only after its final CI is green.
+1. Review and merge the schema-drift guard PR after its final CI is green.
 
 ## P1 — PostgreSQL adapter readiness
 1. Approve a canonical logical data model independent of either SQL dialect.
