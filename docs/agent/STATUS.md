@@ -1,18 +1,17 @@
 # Agent Status
 
 ## Repository state
-- Main includes merged PRs #1, #2, #4, #5, #6, and #7.
-- PR #4 merged as `6ef1b91049b184309f931d447a4bb097fd5325ae`.
-- PR #5 merged as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
-- PR #6 merged as `9bcc4fd6cab3107067a0527610d1fef780a84848`.
-- PR #7 merged as `ee6873538fa2c6ab904983e1d38601b8290afd27`.
+- Main HEAD: `c90924150715912ae13f0a75218bd500ee11635f`.
+- Merged PRs: #1, #2, #4, #5, #6, #7, and #8.
 - PR #3 was closed as superseded by PR #4.
-- PR #5 final-head CI [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487) passed all checks.
-- PR #6 final-head CI [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591) passed all checks, including isolated PostgreSQL Compose initialization.
-- Main CI after PR #6 [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217) passed.
-- PR #7 final-head CI [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781) passed all checks, including the schema drift guard, PostgreSQL Compose, Docker build, and SQLite runtime/persistence.
-- A post-PR #7 main push run has not yet been observed; the merged PR head CI is green.
-- Current follow-up branch: `docs/refresh-postgres-parity-status`; it only refreshes this handoff/status after PR #7.
+- PR #4 merged PostgreSQL Compose hardening as `6ef1b91049b184309f931d447a4bb097fd5325ae`.
+- PR #5 merged SQLite path tests and Docker runtime/persistence CI as `1672e250f638b0392a9107f0a7ef737d865bdec2`.
+- PR #6 merged PostgreSQL readiness docs and isolated Compose integration test as `9bcc4fd6cab3107067a0527610d1fef780a84848`.
+- PR #7 merged the schema drift guard as `ee6873538fa2c6ab904983e1d38601b8290afd27`.
+- PR #8 merged the final agent handoff refresh as `c90924150715912ae13f0a75218bd500ee11635f`.
+- Verified CI: PR #5 [#51894579487](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51894579487), PR #6 [#51895819591](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51895819591), post-PR #6 main [#51896251217](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51896251217), PR #7 [#51897009781](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897009781), and PR #8 [#51897431098](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897431098) all passed.
+- Post-PR #8 main CI run [#51897834380](https://github.com/dawoodalbarakani/Arabi-Platform/actions/runs/51897834380) is in progress on the current main HEAD.
+- No open PRs were reported after PR #8 merged. Active work is on `main`.
 - All project work remains GitHub/GitHub Actions only. Never use MKTerminal2 or the Development device.
 
 ## Verified implementation
@@ -30,6 +29,7 @@
 - Ten shared tables have column drift; common columns also have type differences including UUID vs TEXT, JSONB vs JSON text, BOOLEAN vs INTEGER, TIMESTAMPTZ/DATE vs TEXT, and NUMERIC vs REAL.
 - SQLite also creates runtime-only `user_saved_entries` and `acl_rate_limit`, plus FTS5 virtual table `lexical_fts`.
 - Authentication and rate limiting are SQLite-specific. `getDb()` directly creates `node:sqlite` DatabaseSync; `ACL_DB_DRIVER` and `ACL_DATABASE_URL` are not consumed by application code.
+- PostgreSQL Compose starts a standalone schema service only; it does not connect the web container.
 - Do not enable PostgreSQL, apply the draft migration to existing data, or describe it as production-ready.
 
 ## Remaining
