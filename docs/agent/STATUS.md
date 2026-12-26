@@ -3,27 +3,41 @@
 ## Project
 Arabi Platform — Arabic Comprehensive Lexicon (ACL).
 
-## Active branches
-- Security hardening: `fix/security-public-data-boundaries` (PR #1 remains open).
-- Workspace refactor: `refactor/pnpm-workspace-monorepo` (PR #2).
+## Repository state
+- `main` includes the security hardening and pnpm workspace monorepo foundations.
+- PR #3 (`chore/ci-and-project-status-cleanup`) is open.
+- PR #4 (`fix/docker-compose-postgres-secrets`) is open; its latest verified CI run is #51891524101 on head `93f4baa`.
+- Current implementation branch: `feat/sqlite-path-resolution-tests`.
 
 ## Completed
-- Moved the Next.js application into `apps/web` while retaining root database files, migrations, ACL schemas, documentation, and design-system assets.
-- Added pnpm workspace orchestration, shared TypeScript settings, and committed `pnpm-lock.yaml`.
-- Added workspace-aware SQLite and schema path resolution, Docker support, CI, and architecture docs.
-- Repaired missing semantic-drift UI and added a conservative catalog-backed derivation adapter. The adapter deliberately does not fabricate morphological forms or assign unsupported patterns.
-- Added unit tests for the derivation adapter and corrected active-node synchronization when navigating between root families.
-- Enforced frozen lockfile installation in CI and Docker dependency stages.
+- Moved the Next.js application into `apps/web` and established pnpm workspace orchestration.
+- Added TypeScript test execution to CI and strict frozen-lockfile validation.
+- Hardened optional PostgreSQL Compose defaults: no known password fallback, loopback-only published port, and readiness healthcheck.
+- Extracted SQLite path resolution into `apps/web/lib/db/sqlite-path.ts` so it can be tested independently of database initialization.
+- Added tests for default, relative, absolute, and empty `ACL_SQLITE_PATH` values.
 
-## CI verification
-GitHub Actions run #10 on commit `8c988aef40478a6915423efca53d9435fd5b8adf` completed successfully. The web job passed frozen dependency installation, lint, typecheck, Next.js production build, and Docker image build. The lockfile job also completed successfully.
+## Verification
+- Existing PR #4 CI run #51891524101 passed on `93f4baaeb873f28223a30f91ea782f4eee53aa09`.
+- Earlier Development-host checks passed: `pnpm lint`, `pnpm typecheck`, and 51/51 existing TypeScript tests. Lint reported one non-blocking React Compiler/TanStack Table warning.
+- Docker Compose configuration checks passed for default and production profiles.
+- Disposable PostgreSQL checks confirmed empty-password refusal and successful `pg_isready` health.
+- The newly added SQLite path tests have not yet run in CI; this branch's Actions result is the acceptance gate.
+- Docker web runtime, `/api/v1/health`, and SQLite persistence across container recreation remain unverified.
+- PostgreSQL migration parity remains incomplete; do not enable the PostgreSQL application driver or apply the draft migration until schema and authentication parity are designed and tested.
+
+## Development-device cleanup
+- Removed the exact checkout `/root/work/Arabi-Platform` after confirming it was clean.
+- Removed only the empty disposable volume `arabi-prcheck-web-20261226_acl_data` and network `arabi-prcheck-web-20261226_default`.
+- No containers, unrelated volumes, services, or tracked databases were removed.
+- Project work is GitHub-only from this point forward; do not use MKTerminal2.
 
 ## Remaining
-- Add and run the existing Node tests with a TS-aware runner; verify the test inventory and scripts first.
-- Verify Docker container startup and SQLite volume persistence using a disposable test volume, without touching tracked or production data.
-- Verify Vercel Root Directory `apps/web` and output file tracing in the actual deployment project.
-- Verify absolute and relative `ACL_SQLITE_PATH` behavior.
-- Confirm PostgreSQL migration and production connection configuration.
-- Extract stable contracts and Arabic normalization only after tests establish boundaries.
-- Keep `bun.lock` until pnpm usage is verified in the deployment workflow.
-- Do not merge or deploy without explicit approval.
+- Add GitHub Actions runtime coverage for a disposable web container and SQLite volume persistence.
+- Verify absolute and relative SQLite paths under the Docker runtime.
+- Reconcile PostgreSQL schema and auth parity before enabling PostgreSQL.
+- Verify Vercel Root Directory `apps/web` and output tracing when the intended project is available.
+- Inventory domain imports before extracting shared packages.
+- Keep `bun.lock` until pnpm usage is verified in all intended workflows.
+
+## Approval boundary
+Do not merge PRs, deploy, change branch protections, or modify tracked SQLite/WAL/SHM data without explicit approval.
