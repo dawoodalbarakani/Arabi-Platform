@@ -31,3 +31,5 @@ jobs:
         run: pnpm build
       - name: Validate Docker image build
         run: docker build --tag arabi-platform:ci .
+      - name: Validate Docker runtime and SQLite volume persistence
+        run: bash .github/scripts/test-docker-runtime.sh arabi-platform:ci
