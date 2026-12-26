@@ -3,9 +3,9 @@
 ## P0 — Runtime verification
 1. Restore stable SSH connectivity to the authorized Development host; never use Production for these tests.
 2. Run PostgreSQL Compose startup using a temporary override that avoids the already-occupied host port 5432; verify the configured healthcheck.
-3. Build/start the web container with a unique disposable named volume; query `/api/v1/health` and verify SQLite persistence across container recreation.
+3. Retry the web container build/start with a unique disposable named volume; query `/api/v1/health` and verify SQLite persistence across container recreation. Previous local build was stopped during fresh dependency download (329/1,072 packages); no web container started.
 4. Test relative and absolute `ACL_SQLITE_PATH` behavior with disposable databases only.
-5. Run local lint, typecheck, and the repository's TypeScript test command; record exact results. CI on PR #4 head `140bcb5` already passed independently.
+5. Local lint and typecheck both pass; 51/51 TypeScript tests pass. Resolve the single non-blocking React Compiler/TanStack Table lint warning. CI run #51890692521 also passed all jobs on head `a5b63eb`.
 
 ## P1 — Architecture and database
 1. Review `database/migrations/001_postgresql_schema.sql` and the app's PostgreSQL configuration without applying migrations to any existing database.
