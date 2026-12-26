@@ -182,7 +182,7 @@ for (const name of shared) {
 for (const table of ['user_saved_entries', 'acl_rate_limit']) {
   assert.match(runtimeSql, new RegExp(`CREATE TABLE IF NOT EXISTS\\s+${table}\\b`, 'i'), `Missing runtime table: ${table}`);
 }
-assert.match(runtimeSql, /CREATE VIRTUAL TABLE IF NOT EXISTS\s+lexical_fts\s+USING\s+fts5/i, 'Missing SQLite FTS5 virtual table.');
+assert.match(sqliteSql, /CREATE VIRTUAL TABLE IF NOT EXISTS\s+lexical_fts\s+USING\s+fts5/i, 'Missing SQLite FTS5 virtual table.');
 assert.match(readinessDoc, /not production-ready/i, 'PostgreSQL readiness warning missing from report.');
 for (const name of [...expectedSqliteOnly, ...expectedPostgresOnly, ...expectedColumnDrift]) {
   assert.ok(readinessDoc.includes(name), `PostgreSQL readiness report does not mention drift item: ${name}`);
