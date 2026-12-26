@@ -2,16 +2,20 @@
   "name": "arabi-platform",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "packageManager": "pnpm@10.6.5",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
-    "dev": "pnpm --filter @arabi/web dev",
-    "build": "pnpm --filter @arabi/web build",
-    "start": "pnpm --filter @arabi/web start",
-    "lint": "pnpm --filter @arabi/web lint",
-    "typecheck": "pnpm --filter @arabi/web typecheck",
-    "clean": "pnpm --filter @arabi/web clean"
+    "dev": "npm --workspace=@arabi/web run dev",
+    "build": "npm --workspace=@arabi/web run build",
+    "start": "npm --workspace=@arabi/web run start",
+    "lint": "npm --workspace=@arabi/web run lint",
+    "typecheck": "npm --workspace=@arabi/web run typecheck",
+    "clean": "npm --workspace=@arabi/web run clean"
   }
 }

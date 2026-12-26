@@ -115,7 +115,7 @@ export function HomeClient({
         />
         <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           <motion.div
-            initial={{ opacity: 0, y: 8 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-7"
@@ -264,7 +264,7 @@ export function HomeClient({
 
           {/* Right Architectural Specimen Plate */}
           <motion.div
-            initial={{ opacity: 0, y: 6 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 acl-archival-frame rounded-xl bg-card overflow-hidden flex flex-col"
