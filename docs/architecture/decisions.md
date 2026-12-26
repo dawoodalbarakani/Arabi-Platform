@@ -22,3 +22,7 @@
 
 ## ADR-006: `source_type` Alignment (`dictionary`)
 - **Note**: Upstream `schemas/acl-entry.schema.json` allows `dictionary` in `sourceType`, while upstream SQL omits `dictionary` from the CHECK constraint. Our SQLite schema includes `dictionary` to preserve full JSON Schema compatibility; PostgreSQL alignment remains pending.
+
+## ADR-007: Canonical Cross-Database Contract Before PostgreSQL Adapter
+- **Decision**: The proposed semantics and mappings in [database-contract.md](database-contract.md) must be reviewed before a PostgreSQL repository/driver is implemented. SQLite remains the behavioral reference; PostgreSQL is a target adapter only.
+- **Consequence**: No schema migration, driver enablement, or data cutover is implied by the document. Resolve the internal-ID compatibility policy, public-ID sequence semantics, root-source provenance, authentication/session, rate limiting, and Arabic search before implementation.
